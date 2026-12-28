@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Admin - Andrew Star</title>
+<style>
+body{background:#05070c;color:#e2e8f0;font:15px system-ui,sans-serif;max-width:640px;margin:0 auto;padding:20px}
+.t{border:1px solid #26304a;border-radius:12px;padding:14px;margin:12px 0}
+input{max-width:100%;box-sizing:border-box}input[type=range],input[type=url],input[type=password]{width:100%;margin:6px 0;padding:8px}
+button{background:#e2e8f0;color:#05070c;border:0;border-radius:20px;padding:8px 16px;margin:6px 6px 0 0;font-size:14px}
+a{color:#93c5fd}[hidden]{display:none!important}small{color:#94a3b8;display:block;margin-top:6px}h3{margin-top:28px}
+</style></head><body>
+<h2>Admin · Lunar Reign</h2>
+<div id="login" class="t">Clave de GitHub (token)<input id="token" type="password" autocomplete="off"><button id="enter">Entrar</button><small id="loginmsg"></small></div>
+<div id="app" hidden>
+<p><a href="./">Ver la página</a> · <button id="logout">Cerrar sesión</button></p>
+<p id="summary"></p>
+<small>Todo lo que subas aquí es PÚBLICO. No subas contratos, documentos de identidad ni datos personales.</small>
+<h3>Canciones: audio e imagen</h3><div id="tracks"></div>
+<h3>Imágenes generales</h3><div id="images"></div>
+<h3>Enlaces de pre-save</h3><div class="t" id="links"></div>
+<h3>Documentos públicos (kit de prensa, letras, créditos)</h3>
+<div class="t"><input id="doc" type="file"><button id="docbtn">Publicar documento</button><small id="docmsg"></small><div id="docs"></div></div>
+</div>
+<script>
+const REPO='andrewstar345/andrewstarnewalbuem20271', KEY='lr_owner_token';
+const names=['ECLIPSE MODE','SHADOW OF THE MOON','NEON SHADOWS','CROWN OF FIRE','ELECTRIC VEINS','WHISPERS IN THE STATIC','CROWN OF TEARS','AFTERGLOW','SPARK OF THE GALAXY','CRIMSON HEART'];
+const $=id=>document.getElementById(id);
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+let token='', files=new Set(), config={}, ctx, playing=null;
+const stop=()=>{if(playing){playing.stop();playing=null}};
+const api=(path,opt={})=>fetch(`https://api.github.com/repos/${REPO}${path}`,{...opt,cache:'no-store',headers:{Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json'}});
+const b64=blob=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.readAsDataURL(blob)});
+const enc=p=>p.split('/').map(encodeURIComponent).join('/');
+
+async function put(path,blob){
+  const old=await api('/contents/'+enc(path));
+  if(!old.ok&&old.status!==404)throw new Error(old.status);
+  const sha=old.ok?(await old.json()).sha:undefined;
+  const res=await api('/contents/'+enc(path),{method:'PUT',body:JSON.stringify({message:'Admin: '+path,content:await b64(blob),sha})});
+  if(!res.ok)throw new Error(res.status);
+  files.add(path);summary();
+}
+// ejecuta una publicacion mostrando el resultado
+async function publish(btn,msg,job){
+  btn.disabled=true;msg.textContent='Publicando...';
+  try{await job();msg.textContent='Publicado. Se verá en unos minutos.'}
+  catch(e){msg.textContent=`No se pudo publicar (${e.message}). Revisa la clave y su permiso "Contents: Read and write".`}
+  btn.disabled=false;
+}
+const saveConfig=()=>put('config.json',new Blob([JSON.stringify(config,null,2)]));
+
+async function image(file,max,type){
+  const url=URL.createObjectURL(file),img=new Image();img.src=url;
+  try{await img.decode()}catch(e){throw new Error('imagen no válida')}
+  const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');
+  c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+  const g=c.getContext('2d');
+  if(type==='image/jpeg'){g.fillStyle='#05070c';g.fillRect(0,0,c.width,c.height)}
+  g.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+  return new Promise(ok=>c.toBlob(ok,type,0.86));
+}
+
+function best(buf){
+  const sr=buf.sampleRate,n=Math.floor(buf.duration),e=[];
+  const chs=[...Array(buf.numberOfChannels)].map((_,i)=>buf.getChannelData(i));
+  for(let s=0;s<n;s++){let sum=0;for(const d of chs)for(let i=s*sr;i<(s+1)*sr;i++)sum+=d[i]*d[i];e.push(Math.sqrt(sum/(sr*chs.length)))}
+  let top=-1,at=0;
+  for(let s=0;s+40<=n;s++){let v=0;for(let k=0;k<40;k++)v+=e[s+k];if(v>top){top=v;at=s}}
+  return at;
+}
+
+// recorte en WAV mono con entrada y salida suaves
+function wav(buf,start){
+  const rate=32000,len=Math.floor(Math.min(40,buf.duration-start)*rate);
+  const v=new DataView(new ArrayBuffer(44+len*2));
+  const str=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+  str(0,'RIFF');v.setUint32(4,36+len*2,true);str(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);str(36,'data');v.setUint32(40,len*2,true);
+  const chs=[...Array(buf.numberOfChannels)].map((_,i)=>buf.getChannelData(i));
+  for(let i=0;i<len;i++){
+    const p=(start+i/rate)*buf.sampleRate,a=Math.floor(p),f=p-a;
+    let x=0;for(const d of chs)x+=(d[a]||0)*(1-f)+(d[a+1]||0)*f;
+    x=x/chs.length*Math.min(1,i/(rate*0.5),(len-i)/(rate*1.5));
+    v.setInt16(44+i*2,Math.max(-1,Math.min(1,x))*32767,true);
+  }
+  return new Blob([v],{type:'audio/wav'});
+}
+
+
+function summary(){
+  const miss=ext=>names.map((_,i)=>String(i+1).padStart(2,'0')).filter(n=>!files.has(`${n}.${ext}`));
+  const a=miss('wav'),i=miss('jpg'),l=Object.values(config.presave||{}).filter(Boolean).length;
+  $('summary').innerHTML=`<b>Lo que falta</b><br>Audios: ${a.length?a.join(', '):'ninguno'}<br>Imágenes de canción (opcionales): ${i.length?i.join(', '):'ninguna'}<br>Enlaces de pre-save: ${3-l} de 3<br>Portada para compartir: ${files.has('portada.jpg')?'lista':'falta'}`;
+}
+
+function trackCard(name,i){
+  const num=String(i+1).padStart(2,'0'),el=document.createElement('div');el.className='t';
+  el.innerHTML=`<b>${num} · ${name}</b><br>Audio completo<br><input type="file" accept="audio/*"><small></small>
+  <div hidden><input type="range" min="0" step="1"><button>Escuchar</button><button>Parar</button><button>Publicar audio</button></div>
+  <br>Imagen de la canción<br><input type="file" accept="image/*"><button>Publicar imagen</button><small></small>`;
+  const [af,range,imf]=el.querySelectorAll('input'),[play,halt,pa,pi]=el.querySelectorAll('button'),[am,im]=el.querySelectorAll('small'),box=el.querySelector('div');
+  let buf;
+  const label=()=>am.textContent=`Adelanto: ${fmt(+range.value)} a ${fmt(Math.min(buf.duration,+range.value+40))}`;
+  af.onchange=async()=>{
+    if(!af.files[0])return;stop();box.hidden=true;am.textContent='Analizando...';
+    try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();buf=await ctx.decodeAudioData(await af.files[0].arrayBuffer())}
+    catch(e){am.textContent='No se pudo leer ese audio. Prueba con MP3 o WAV.';return}
+    range.max=Math.max(0,Math.floor(buf.duration-40));range.value=best(buf);box.hidden=false;label();
+  };
+  range.oninput=()=>{stop();label()};
+  play.onclick=()=>{stop();ctx.resume();playing=ctx.createBufferSource();playing.buffer=buf;playing.connect(ctx.destination);playing.start(0,+range.value,40)};
+  halt.onclick=stop;
+  pa.onclick=()=>{stop();publish(pa,am,()=>put(num+'.wav',wav(buf,+range.value)))};
+  pi.onclick=()=>{if(!imf.files[0]){im.textContent='Elige una imagen primero.';return}publish(pi,im,async()=>put(num+'.jpg',await image(imf.files[0],1400,'image/jpeg')))};
+  $('tracks').appendChild(el);
+}
+
+function imageCard(title,path,max,type,after){
+  const el=document.createElement('div');el.className='t';
+  el.innerHTML=`<b>${title}</b><br><input type="file" accept="image/*"><button>Publicar</button><small></small>`;
+  const f=el.querySelector('input'),btn=el.querySelector('button'),msg=el.querySelector('small');
+  btn.onclick=()=>{if(!f.files[0]){msg.textContent='Elige una imagen primero.';return}publish(btn,msg,async()=>{await put(path,await image(f.files[0],max,type));if(after)await after()})};
+  $('images').appendChild(el);
+}
+
+function linksCard(){
+  const box=$('links'),inputs={};
+  ['Spotify','Apple Music','Melon / Genie'].forEach(n=>{
+    const i=document.createElement('input');i.type='url';i.placeholder='Enlace de '+n+' (https://...)';i.value=(config.presave||{})[n]||'';box.appendChild(i);inputs[n]=i;
+  });
+  const btn=document.createElement('button'),msg=document.createElement('small');btn.textContent='Guardar enlaces';box.append(btn,msg);
+  btn.onclick=()=>{
+    const links=Object.fromEntries(Object.entries(inputs).map(([n,i])=>[n,i.value.trim()]));
+    if(Object.values(links).some(v=>v&&!v.startsWith('https://'))){msg.textContent='Cada enlace debe empezar por https://';return}
+    publish(btn,msg,async()=>{config.presave=links;await saveConfig()});
+  };
+}
+
+function addDoc(path){
+  const a=document.createElement('a');a.href=enc(path);a.textContent=path.slice(5);a.target='_blank';
+  $('docs').append(a,document.createElement('br'));
+}
+$('docbtn').onclick=()=>{
+  const f=$('doc').files[0];if(!f){$('docmsg').textContent='Elige un archivo primero.';return}
+  publish($('docbtn'),$('docmsg'),async()=>{const path='docs/'+f.name;const isNew=!files.has(path);await put(path,f);if(isNew)addDoc(path)});
+};
+
+async function login(t){
+  token=t;$('loginmsg').textContent='Comprobando...';
+  try{
+    const res=await api('');
+    if(!res.ok||!(await res.json()).permissions?.push)throw new Error('Esa clave no tiene permiso para este repositorio.');
+    for(const dir of ['','docs']){
+      const r=await api('/contents/'+dir);
+      if(r.ok)(await r.json()).forEach(x=>files.add(x.path));else if(r.status!==404)throw new Error('GitHub respondió '+r.status);
+    }
+    if(files.has('config.json')){
+      const r=await api('/contents/config.json');if(!r.ok)throw new Error('No se pudo leer config.json');
+      config=JSON.parse(atob((await r.json()).content.replace(/\n/g,'')));
+    }
+  }catch(e){$('loginmsg').textContent=e.message;return}
+  localStorage.setItem(KEY,token);$('login').hidden=true;$('app').hidden=false;
+  names.forEach(trackCard);
+  imageCard('Luna y corona del inicio (ideal: PNG sin fondo)','hero.png',900,'image/png',async()=>{config.hero='hero.png';config.v=Date.now();await saveConfig()});
+  imageCard('Portada para compartir en redes','portada.jpg',1200,'image/jpeg');
+  linksCard();[...files].filter(p=>p.startsWith('docs/')).forEach(addDoc);summary();
+}
+$('enter').onclick=()=>{const t=$('token').value.trim();if(t)login(t)};
+$('logout').onclick=()=>{localStorage.removeItem(KEY);location.reload()};
+const saved=localStorage.getItem(KEY);if(saved)login(saved);
+</script></body></html>
