@@ -558,6 +558,7 @@ tailwind.config = {
                     </svg>
                     <span class="font-serif tracking-[0.22em] text-xs uppercase">Bluemoon Records</span>
                 </div>
+                <a href="admin.html" class="text-[10px] tracking-[0.25em] uppercase text-slate-500 hover:text-slate-200">Admin</a>
                 </div>
         </footer>
     </div>
@@ -2139,6 +2140,15 @@ function startLunarCrush(levelNum = 1) {
     lcUpdateHUD();
     document.getElementById('lc-overlay').classList.add('hidden');
 }
+</script>
+    <script>
+// Contenido que se sube desde admin.html
+tracksData.forEach(t => { trackCovers[t.num] = `${t.num}.jpg`; });
+document.getElementById('td-cover-img').onerror = function () { this.classList.add('hidden'); };
+fetch('config.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).then(cfg => {
+    Object.assign(PRESAVE_LINKS, cfg.presave || {});
+    if (cfg.hero) document.getElementById('hero-cover-img').src = `${cfg.hero}?v=${cfg.v || 0}`;
+}).catch(() => {});
 </script>
     <script>
 // Initialize everything on load
