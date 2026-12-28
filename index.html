@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#05070c">
+    <!-- PWA / Modo App para iPhone (Safari) y Android (Chrome) -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ANDREW STAR">
+    <link rel="apple-touch-icon" href="img/lunar-reign.png">
+    <link rel="icon" type="image/png" href="img/lunar-reign.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="description" content="Andrew Star — New Album. Release: January 29, 2027. Coming soon.">
+    <!-- Open Graph / Social Media Preview (WhatsApp, Instagram, X, Facebook) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ANDREW STAR — NEW ALBUM">
+    <meta property="og:description" content="1st Mini Album • Release: 2027.01.29. Pre-save now & explore the teaser.">
+    <meta property="og:image" content="img/lunar-reign.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ANDREW STAR — NEW ALBUM">
+    <meta name="twitter:description" content="1st Mini Album • Release: 2027.01.29. Coming soon.">
+    <meta name="twitter:image" content="img/lunar-reign.png">
+    <title>ANDREW STAR — NEW ALBUM</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel (refined serif), Inter (clean sans), Noto Sans KR (Korean typography) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@200;300;400;500;600&family=Noto+Sans+KR:wght@200;300;400;500;700&display=swap" rel="stylesheet">
+    
+    <script src="js/tailwind-config.js"></script>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="cosmic-bg font-sans antialiased selection:bg-slate-700 selection:text-white">
+
+    <!-- Background Twinkling Starfield -->
+    <canvas id="starfield"></canvas>
+
+    <!-- Main Content Wrapper -->
+    <div class="relative z-10 flex flex-col min-h-screen">
+
+        <!-- Minimal Top Navigation -->
+        <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 border-b border-white/5 bg-obsidian/70 backdrop-blur-md">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+                <a href="#hero" class="flex items-center space-x-2.5 group">
+                    <!-- Minimal Lunar Crown SVG Mark -->
+                    <svg class="w-6 h-6 text-slate-300 group-hover:text-white transition-colors" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+                        <circle cx="16" cy="18" r="9" />
+                        <path d="M9 12 L11 6 L16 10 L21 6 L23 12" stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="16" cy="18" r="4" stroke-dasharray="2 2" opacity="0.6"/>
+                    </svg>
+                    <span class="font-serif tracking-[0.22em] text-sm sm:text-base text-slate-200 group-hover:text-white transition-colors">ANDREW STAR</span>
+                </a>
+                <nav class="hidden sm:flex items-center space-x-8 text-[11px] tracking-[0.25em] uppercase text-slate-400">
+                    <a href="#hero" class="hover:text-white transition-colors">Home</a>
+                    <a href="#tracklist" class="hover:text-white transition-colors">Tracklist</a>
+                    <a href="#schedule" class="hover:text-white transition-colors">Schedule</a>
+                    <a href="#game" class="hover:text-blue-300 transition-colors">Mini-Game</a>
+                </nav>
+                <button onclick="openPreSaveModal()" class="px-4 py-1.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/15 text-[10px] tracking-[0.22em] uppercase text-slate-200 transition-all">
+                    Pre-Save
+                </button>
+            </div>
+        </header>
+
+        <!-- 1) HERO SECTION -->
+        <section id="hero" class="relative min-h-screen flex flex-col items-center justify-center px-4 sm:px-8 pt-24 pb-16 overflow-hidden">
+            <!-- Official Lunar Reign Eclipse & Crown Centerpiece -->
+            <div class="relative w-72 h-72 sm:w-[370px] sm:h-[370px] flex items-center justify-center mb-10 animate-float">
+                <!-- Ambient outer glow matching cover -->
+                <div class="absolute inset-0 rounded-full bg-blue-300/20 blur-3xl animate-pulse-glow"></div>
+
+                <!-- Outer Orbital Ring 1 -->
+                <div class="absolute w-[112%] h-[112%] rounded-full border border-slate-300/25 animate-spin-slow pointer-events-none">
+                    <div class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-slate-100/90 shadow-[0_0_12px_#e2e8f0]"></div>
+                    <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full border border-slate-200/80 bg-obsidian"></div>
+                </div>
+
+                <!-- Outer Orbital Ring 2 (tilted dashed) -->
+                <div class="absolute w-[100%] h-[100%] rounded-full border border-slate-300/15 animate-spin-reverse pointer-events-none" style="border-style: dashed;">
+                    <div class="absolute top-1/2 -right-1.5 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-blue-100/70 shadow-[0_0_10px_#bfdbfe]"></div>
+                </div>
+
+                <!-- Tilted Galaxy Dust Ring matching Lunar Reign Cover -->
+                <div class="absolute w-[124%] h-[124%] rounded-full border-[3px] border-blue-200/35 galaxy-ring pointer-events-none"></div>
+
+                <!-- Official Lunar Reign PNG (Moon + Crown, transparent background) -->
+                <div class="relative w-[88%] h-[88%] flex items-center justify-center z-10">
+                    <img id="hero-cover-img"
+                         src="img/lunar-reign.png"
+                         alt="Andrew Star - Lunar Reign Official Moon & Crown"
+                         class="w-full h-full object-contain drop-shadow-[0_0_35px_rgba(147,197,253,0.45)] animate-pulse-glow transition-opacity duration-700"
+                         onerror="this.classList.add('hidden'); document.getElementById('hero-fallback-moon').classList.remove('hidden');" />
+                    <!-- Subtle fallback texture only if local file isn't loaded yet -->
+                    <div id="hero-fallback-moon" class="hidden w-52 h-52 sm:w-64 sm:h-64 rounded-full opacity-40 bg-[radial-gradient(circle_at_35%_30%,rgba(203,213,225,0.5),transparent_40%),radial-gradient(circle_at_70%_65%,rgba(148,163,184,0.35),transparent_35%),radial-gradient(circle_at_50%_50%,transparent_45%,rgba(15,23,42,0.92)_100%)] border border-slate-200/30 eclipse-corona"></div>
+                </div>
+            </div>
+
+            <!-- Hero Typography -->
+            <div class="text-center max-w-3xl mx-auto z-20">
+                <p class="text-[11px] sm:text-xs tracking-[0.38em] uppercase text-slate-400 mb-3">
+                    THE 1ST MINI ALBUM &bull; <span class="text-slate-200">LUNAR REIGN</span> [<span class="font-kr text-slate-200 tracking-[0.2em]">달의 지배</span>]
+                </p>
+
+                <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-medium tracking-[0.22em] text-metallic mb-4 drop-shadow-sm">
+                    ANDREW STAR
+                </h1>
+
+                <div class="flex items-center justify-center space-x-3 text-slate-400 mb-6">
+                    <span class="h-px w-8 sm:w-14 bg-gradient-to-r from-transparent to-slate-500"></span>
+                    <span class="text-xs sm:text-sm tracking-[0.32em] uppercase text-slate-200 font-light">앤드류 스타 &bull; Coming Soon</span>
+                    <span class="h-px w-8 sm:w-14 bg-gradient-to-l from-transparent to-slate-500"></span>
+                </div>
+
+                <!-- Moon Phase Mini Icons Row -->
+                <div class="flex items-center justify-center space-x-3 sm:space-x-4 text-slate-400 mb-8 opacity-80">
+                    <span class="text-[10px]">&#9680;</span>
+                    <span class="text-xs">&#9789;</span>
+                    <span class="w-3 h-3 rounded-full bg-slate-100 shadow-[0_0_10px_#e2e8f0]"></span>
+                    <span class="text-xs">&#9790;</span>
+                    <span class="text-[10px]">&#9681;</span>
+                </div>
+
+                <p id="main-countdown-label" class="text-xs sm:text-sm tracking-[0.28em] uppercase text-slate-400 mb-10 font-light">
+                    Album Release &bull; 2027.01.29
+                </p>
+
+                <!-- Live Countdown Timer -->
+                <div id="countdown" class="grid grid-cols-4 gap-3 sm:gap-6 max-w-md mx-auto mb-10">
+                    <div class="glass-panel rounded-xl py-3 px-2 sm:py-4 sm:px-3">
+                        <div id="cd-days" class="font-serif text-2xl sm:text-3xl text-white tracking-wider">00</div>
+                        <div class="text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-slate-400 mt-1">Days</div>
+                    </div>
+                    <div class="glass-panel rounded-xl py-3 px-2 sm:py-4 sm:px-3">
+                        <div id="cd-hours" class="font-serif text-2xl sm:text-3xl text-white tracking-wider">00</div>
+                        <div class="text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-slate-400 mt-1">Hours</div>
+                    </div>
+                    <div class="glass-panel rounded-xl py-3 px-2 sm:py-4 sm:px-3">
+                        <div id="cd-minutes" class="font-serif text-2xl sm:text-3xl text-white tracking-wider">00</div>
+                        <div class="text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-slate-400 mt-1">Mins</div>
+                    </div>
+                    <div class="glass-panel rounded-xl py-3 px-2 sm:py-4 sm:px-3">
+                        <div id="cd-seconds" class="font-serif text-2xl sm:text-3xl text-white tracking-wider">00</div>
+                        <div class="text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-slate-400 mt-1">Secs</div>
+                    </div>
+                </div>
+
+                <!-- Primary CTA -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button onclick="openPreSaveModal()" class="w-full sm:w-auto px-10 py-3.5 rounded-full bg-gradient-to-r from-slate-200 via-white to-slate-300 text-obsidian font-medium text-xs tracking-[0.28em] uppercase shadow-[0_0_25px_rgba(226,232,240,0.28)] hover:shadow-[0_0_35px_rgba(226,232,240,0.5)] hover:scale-[1.02] transition-all duration-300">
+                        Pre-Save Album
+                    </button>
+                    <a href="#tracklist" class="w-full sm:w-auto px-8 py-3.5 rounded-full border border-slate-600/60 text-slate-300 text-xs tracking-[0.25em] uppercase hover:border-slate-300 hover:text-white transition-all duration-300">
+                        Explore Tracklist
+                    </a>
+                </div>
+            </div>
+
+            <!-- Subtle scroll indicator -->
+            <div class="mt-14 animate-bounce text-slate-500">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- 2) INTERACTIVE TRACKLIST SECTION -->
+        <section id="tracklist" class="py-24 px-4 sm:px-8 max-w-4xl mx-auto w-full">
+            <div class="text-center mb-14 reveal">
+                <p class="text-[11px] tracking-[0.35em] uppercase text-slate-400 mb-2">1st Mini Album &bull; <span class="font-kr">달의 지배</span></p>
+                <h2 class="font-serif text-3xl sm:text-4xl tracking-[0.22em] text-metallic mb-4">TRACKLIST</h2>
+                <p class="text-xs sm:text-sm text-slate-400 font-light tracking-wide">
+                    10 tracks revealed randomly from Jan 01 to Jan 29, 2027 &bull; Bogotá UTC-5.
+                </p>
+            </div>
+
+            <!-- Tracklist Container populated by JS -->
+            <div id="tracks-container" class="space-y-3.5 reveal"></div>
+        </section>
+
+        <!-- 3) RELEASE SCHEDULE / MOON PHASE TIMELINE -->
+        <section id="schedule" class="py-24 px-4 sm:px-8 max-w-5xl mx-auto w-full">
+            <div class="text-center mb-16 reveal">
+                <p class="text-[11px] tracking-[0.35em] uppercase text-slate-400 mb-2">Lunar Cycle &bull; January 2027</p>
+                <h2 class="font-serif text-3xl sm:text-4xl tracking-[0.22em] text-metallic mb-4">RELEASE SCHEDULE</h2>
+                <p class="text-xs sm:text-sm text-slate-400 font-light tracking-wide">
+                    A new random lunar reveal every 3 days, culminating on January 29, 2027.
+                </p>
+            </div>
+
+            <!-- Vertical Timeline -->
+            <div class="relative max-w-2xl mx-auto reveal">
+                <!-- Center line -->
+                <div class="absolute left-5 sm:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-slate-600/60 to-transparent sm:-translate-x-1/2"></div>
+
+                <!-- Timeline Items populated dynamically by JS -->
+                <div id="schedule-timeline" class="space-y-8"></div>
+            </div>
+        </section>
+
+        <!-- 3.5) COSMIC MINI-GAME: LUNAR CATCH -->
+        <section id="game" class="py-24 px-4 sm:px-8 max-w-3xl mx-auto w-full">
+            <div class="text-center mb-10 reveal">
+                <p class="text-[11px] tracking-[0.35em] uppercase text-blue-300 mb-2">Interactive Experience &bull; <span class="font-kr">달의 지배</span></p>
+                <h2 class="font-serif text-3xl sm:text-4xl tracking-[0.22em] text-metallic mb-3">LUNAR CATCH</h2>
+                <p class="text-xs sm:text-sm text-slate-400 font-light tracking-wide">
+                    Mueve la Corona Lunar para atrapar las estrellas y evitar los eclipses oscuros.
+                </p>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-4 sm:p-6 border border-white/15 shadow-[0_0_50px_rgba(59,130,246,0.12)] reveal">
+                <!-- Game HUD -->
+                <div class="flex items-center justify-between text-[11px] sm:text-xs tracking-[0.2em] uppercase mb-4 px-2">
+                    <div class="flex items-center space-x-4">
+                        <span class="text-slate-400">Score: <strong id="game-score" class="text-white font-serif text-sm ml-1">0</strong></span>
+                        <span class="text-slate-400">Best: <strong id="game-best" class="text-blue-300 font-serif text-sm ml-1">0</strong></span>
+                    </div>
+                    <div id="game-lives" class="flex items-center space-x-1 text-rose-400 text-sm" aria-label="Lives">
+                        <span>&#9829;</span><span>&#9829;</span><span>&#9829;</span>
+                    </div>
+                </div>
+
+                <!-- Responsive Game Canvas -->
+                <div class="relative w-full h-72 sm:h-80 rounded-2xl overflow-hidden border border-white/10 bg-[#03050a]">
+                    <canvas id="lunar-game-canvas" class="w-full h-full block touch-none cursor-crosshair"></canvas>
+
+                    <!-- Start / Game Over Overlay -->
+                    <div id="game-overlay" class="absolute inset-0 bg-obsidian/80 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center">
+                        <p id="game-overlay-sub" class="text-[10px] tracking-[0.3em] uppercase text-blue-300 mb-2">Andrew Star Arcade &bull; Juego 01</p>
+                        <h3 id="game-overlay-title" class="font-serif text-2xl sm:text-3xl tracking-[0.2em] text-white mb-2">LUNAR CATCH</h3>
+                        <div id="game-overlay-msg" class="text-xs text-slate-300 font-light max-w-xs mb-5 leading-relaxed space-y-1.5 bg-white/[0.04] border border-white/10 rounded-xl p-3 text-left">
+                            <p><strong class="text-white">Objetivo:</strong> Atrapa <span class="text-blue-300">estrellas (+10)</span> y <span class="text-amber-300">gemas (+30)</span> con la Corona Lunar.</p>
+                            <p><strong class="text-rose-300">Evita:</strong> Los meteoros oscuros (te quitan 1 vida).</p>
+                            <p><strong class="text-slate-200">Controles:</strong> Mouse, deslizar dedo o flechas &larr; &rarr;.</p>
+                        </div>
+                        <button onclick="startLunarGame()" class="px-8 py-3 rounded-full bg-gradient-to-r from-blue-400 via-white to-slate-200 text-obsidian font-semibold text-xs tracking-[0.25em] uppercase shadow-[0_0_25px_rgba(147,197,253,0.4)] hover:scale-105 transition-all">
+                            Jugar Ahora
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Controls Row Outside Canvas -->
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
+                    <span class="text-[10px] tracking-[0.18em] uppercase text-slate-500">Controles: Mouse, Dedo o Flechas &larr; &rarr;</span>
+                    <button onclick="startLunarGame()" class="px-4 py-1.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/15 text-[10px] tracking-[0.2em] uppercase text-slate-300 transition-colors">
+                        Reiniciar
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3.6) SECOND COSMIC MINI-GAME: ECLIPSE RUNNER (PRODUCED SPACE SHOOTER) -->
+        <section id="eclipse-game" class="pb-24 px-4 sm:px-8 max-w-3xl mx-auto w-full">
+            <div class="text-center mb-10 reveal">
+                <p class="text-[11px] tracking-[0.35em] uppercase text-purple-300 mb-2">Advanced Arcade &bull; Juego 02</p>
+                <h2 class="font-serif text-3xl sm:text-4xl tracking-[0.22em] text-metallic mb-3">ECLIPSE RUNNER</h2>
+                <p class="text-xs sm:text-sm text-slate-400 font-light tracking-wide">
+                    Pilota la nave de la Corona Lunar, destruye fragmentos de eclipse y sobrevive a las oleadas.
+                </p>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-4 sm:p-6 border border-purple-400/20 shadow-[0_0_50px_rgba(168,85,247,0.14)] reveal">
+                <!-- Game 2 HUD -->
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs tracking-[0.2em] uppercase mb-4 px-2">
+                    <div class="flex items-center space-x-4">
+                        <span class="text-slate-400">Score: <strong id="er-score" class="text-white font-serif text-sm ml-1">0</strong></span>
+                        <span class="text-slate-400">Best: <strong id="er-best" class="text-purple-300 font-serif text-sm ml-1">0</strong></span>
+                        <span class="text-slate-400">Wave: <strong id="er-wave" class="text-amber-300 font-serif text-sm ml-1">1</strong></span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-[10px] text-slate-400">Shield</span>
+                        <div class="w-24 h-2 bg-white/10 rounded-full overflow-hidden">
+                            <div id="er-shield-bar" class="h-full w-full bg-gradient-to-r from-purple-400 to-blue-300 transition-all duration-150"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Responsive Game 2 Canvas -->
+                <div class="relative w-full h-80 sm:h-96 rounded-2xl overflow-hidden border border-white/10 bg-[#04030b]">
+                    <canvas id="eclipse-runner-canvas" class="w-full h-full block touch-none cursor-crosshair"></canvas>
+
+                    <!-- Start / Instructions / Game Over Overlay -->
+                    <div id="er-overlay" class="absolute inset-0 bg-obsidian/85 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center">
+                        <p id="er-overlay-sub" class="text-[10px] tracking-[0.3em] uppercase text-purple-300 mb-1.5">Andrew Star Arcade &bull; Juego 02</p>
+                        <h3 id="er-overlay-title" class="font-serif text-2xl sm:text-3xl tracking-[0.2em] text-white mb-2">ECLIPSE RUNNER</h3>
+                        <div id="er-overlay-msg" class="text-xs text-slate-300 font-light max-w-sm mb-5 leading-relaxed space-y-1.5 bg-white/[0.04] border border-purple-300/20 rounded-xl p-3.5 text-left">
+                            <p><strong class="text-white">Objetivo:</strong> Destruye los meteoros y naves oscuras antes de que bajen tu escudo.</p>
+                            <p><strong class="text-amber-300">Power-ups:</strong> Recoge cápsulas <span class="text-emerald-300">verdes (+escudo)</span> y <span class="text-cyan-300">azules (disparo doble)</span>.</p>
+                            <p><strong class="text-slate-200">Controles:</strong> Mouse, deslizar dedo o flechas &larr; &rarr; (el láser dispara automático).</p>
+                        </div>
+                        <button onclick="startEclipseRunner()" class="px-8 py-3 rounded-full bg-gradient-to-r from-purple-400 via-white to-blue-300 text-obsidian font-semibold text-xs tracking-[0.25em] uppercase shadow-[0_0_25px_rgba(192,132,252,0.45)] hover:scale-105 transition-all">
+                            Iniciar Misión
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Controls Row Outside Canvas -->
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
+                    <span class="text-[10px] tracking-[0.18em] uppercase text-slate-500">Controles: Mouse, Dedo o Flechas &larr; &rarr; &bull; Auto-Fire</span>
+                    <button onclick="startEclipseRunner()" class="px-4 py-1.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/15 text-[10px] tracking-[0.2em] uppercase text-slate-300 transition-colors">
+                        Reiniciar
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3.7) THIRD COSMIC MINI-GAME: LUNAR CRUSH (MATCH-3 WITH LEVELS) -->
+        <section id="lunar-crush" class="pb-24 px-4 sm:px-8 max-w-2xl mx-auto w-full">
+            <div class="text-center mb-10 reveal">
+                <p class="text-[11px] tracking-[0.35em] uppercase text-amber-300 mb-2">Puzzle Arcade &bull; Juego 03</p>
+                <h2 class="font-serif text-3xl sm:text-4xl tracking-[0.22em] text-metallic mb-3">LUNAR CRUSH</h2>
+                <p class="text-xs sm:text-sm text-slate-400 font-light tracking-wide">
+                    Combina 3 o más símbolos del universo de <span class="font-kr text-slate-200">달의 지배</span> y supera los 10 niveles.
+                </p>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-4 sm:p-6 border border-amber-300/20 shadow-[0_0_50px_rgba(251,191,36,0.12)] reveal">
+                <!-- HUD -->
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs tracking-[0.18em] uppercase mb-4 px-2">
+                    <div class="flex items-center space-x-3 sm:space-x-4">
+                        <span class="text-slate-400">Nivel: <strong id="lc-level" class="text-amber-300 font-serif text-sm ml-1">1</strong>/10</span>
+                        <span class="text-slate-400">Pts: <strong id="lc-score" class="text-white font-serif text-sm ml-1">0</strong>/<span id="lc-target">120</span></span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-slate-400">Movs: <strong id="lc-moves" class="text-blue-300 font-serif text-sm ml-1">15</strong></span>
+                    </div>
+                </div>
+
+                <!-- Board Container -->
+                <div class="relative w-full max-w-[360px] mx-auto aspect-square rounded-2xl overflow-hidden border border-white/10 bg-[#05070e] p-2">
+                    <div id="lc-board" class="grid grid-cols-6 gap-1.5 w-full h-full"></div>
+
+                    <!-- Start / Level Complete / Game Over Overlay -->
+                    <div id="lc-overlay" class="absolute inset-0 bg-obsidian/90 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center z-10">
+                        <p id="lc-overlay-sub" class="text-[10px] tracking-[0.3em] uppercase text-amber-300 mb-1.5">Andrew Star Puzzle &bull; Juego 03</p>
+                        <h3 id="lc-overlay-title" class="font-serif text-2xl sm:text-3xl tracking-[0.2em] text-white mb-2">LUNAR CRUSH</h3>
+                        <div id="lc-overlay-msg" class="text-xs text-slate-300 font-light max-w-xs mb-5 leading-relaxed space-y-1.5 bg-white/[0.04] border border-amber-300/20 rounded-xl p-3 text-left">
+                            <p><strong class="text-white">Objetivo:</strong> Supera los <strong class="text-amber-300">10 niveles</strong> y descubre una pista de cada canción al ganar.</p>
+                            <p><strong class="text-amber-300">Bomba Cósmica (💣):</strong> Combina <strong>4 o más</strong> figuras para crear una bomba. Tócala para explotar 3×3.</p>
+                            <p><strong class="text-slate-200">Progresión:</strong> Cada nivel desbloquea nuevas figuras del universo Lunar Reign.</p>
+                        </div>
+                        <button id="lc-overlay-btn" onclick="startLunarCrush(1)" class="px-8 py-3 rounded-full bg-gradient-to-r from-amber-300 via-white to-blue-200 text-obsidian font-semibold text-xs tracking-[0.25em] uppercase shadow-[0_0_25px_rgba(251,191,36,0.35)] hover:scale-105 transition-all">
+                            Comenzar Nivel 1
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bottom Controls -->
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
+                    <span class="text-[10px] tracking-[0.18em] uppercase text-slate-500">Toca 2 gemas adyacentes para combinar</span>
+                    <button onclick="startLunarCrush(lcLevel)" class="px-4 py-1.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/15 text-[10px] tracking-[0.2em] uppercase text-slate-300 transition-colors">
+                        Reiniciar Nivel
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4) MINIMAL FOOTER -->
+        <footer class="mt-auto border-t border-white/10 py-12 px-4 sm:px-8 text-center">
+            <div class="max-w-4xl mx-auto flex flex-col items-center space-y-5">
+                <!-- Bluemoon Records Wordmark -->
+                <div class="flex items-center space-x-2 text-slate-300">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+                    </svg>
+                    <span class="font-serif tracking-[0.22em] text-xs uppercase">Bluemoon Records</span>
+                </div>
+                </div>
+        </footer>
+    </div>
+
+    <!-- PRE-SAVE MODAL -->
+    <div id="presave-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-md transition-opacity duration-300">
+        <div class="glass-panel rounded-2xl max-w-md w-full p-7 sm:p-8 relative border border-slate-400/25 shadow-[0_0_50px_rgba(148,163,184,0.12)]">
+            <button onclick="closePreSaveModal()" aria-label="Close modal" class="absolute top-5 right-5 text-slate-400 hover:text-white transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <div class="text-center mb-6">
+                <p class="text-[10px] tracking-[0.3em] uppercase text-slate-400 mb-1">Bluemoon Records &bull; via Symphonic</p>
+                <h3 class="font-serif text-2xl tracking-[0.18em] text-white">PRE-SAVE</h3>
+                <p class="text-xs text-slate-400 mt-2 font-light">
+                    Choose your streaming platform to pre-save <span class="text-slate-200 font-kr">달의 지배 [Lunar Reign]</span> via Symphonic Distribution.
+                </p>
+            </div>
+
+            <div id="presave-options" class="space-y-3">
+                <button onclick="confirmPreSave('Spotify')" class="w-full py-3 px-4 rounded-xl border border-white/10 bg-white/5 hover:bg-white/15 hover:border-slate-300/40 text-sm tracking-[0.15em] uppercase text-slate-200 transition-all flex items-center justify-between">
+                    <span>Spotify</span>
+                    <span class="text-xs text-slate-400">&rarr;</span>
+                </button>
+                <button onclick="confirmPreSave('Apple Music')" class="w-full py-3 px-4 rounded-xl border border-white/10 bg-white/5 hover:bg-white/15 hover:border-slate-300/40 text-sm tracking-[0.15em] uppercase text-slate-200 transition-all flex items-center justify-between">
+                    <span>Apple Music</span>
+                    <span class="text-xs text-slate-400">&rarr;</span>
+                </button>
+                <button onclick="confirmPreSave('Melon / Genie')" class="w-full py-3 px-4 rounded-xl border border-white/10 bg-white/5 hover:bg-white/15 hover:border-slate-300/40 text-sm tracking-[0.15em] uppercase text-slate-200 transition-all flex items-center justify-between">
+                    <span>Melon / Genie</span>
+                    <span class="text-xs text-slate-400">&rarr;</span>
+                </button>
+            </div>
+
+            <!-- Confirmation State (hidden initially) -->
+            <div id="presave-success" class="hidden text-center py-4">
+                <div class="w-12 h-12 rounded-full border border-slate-300/50 bg-slate-200/10 flex items-center justify-center mx-auto mb-4 text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h4 class="font-serif text-lg tracking-[0.15em] text-white mb-2">COMING SOON</h4>
+                <p id="presave-platform-msg" class="text-xs text-slate-300 font-light leading-relaxed mb-6"></p>
+                <button onclick="closePreSaveModal()" class="px-8 py-2.5 rounded-full bg-white text-obsidian text-xs tracking-[0.22em] uppercase font-medium hover:bg-slate-200 transition-colors">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DEDICATED TRACK DETAIL VIEW (SPA Page per Track) -->
+    <div id="track-detail-view" class="fixed inset-0 z-40 hidden overflow-y-auto bg-obsidian">
+        <!-- Fullscreen Animated Universe Background for this Track -->
+        <canvas id="td-bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none opacity-95"></canvas>
+        <div id="td-bg-nebula" class="fixed inset-0 pointer-events-none transition-all duration-700 animate-pulse-glow"></div>
+
+        <div class="relative z-10 min-h-screen flex flex-col px-4 sm:px-8 py-20 max-w-5xl mx-auto">
+            <!-- Top Bar inside Track Page -->
+            <div class="flex items-center justify-between mb-10 border-b border-white/10 pb-4">
+                <button onclick="closeTrackPage()" class="flex items-center space-x-2 text-xs tracking-[0.22em] uppercase text-slate-300 hover:text-white transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                    <span>Back to Tracklist</span>
+                </button>
+                <span id="td-track-badge" class="text-[10px] tracking-[0.25em] uppercase px-3 py-1 rounded-full border border-white/15 bg-white/5 text-slate-300"></span>
+            </div>
+
+            <!-- Main Track Showcase -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center flex-1">
+                <!-- Left: Dynamic Animated Cover Artwork for Track -->
+                <div class="relative flex items-center justify-center">
+                    <div id="td-art-glow" class="w-72 h-72 sm:w-80 sm:h-80 rounded-full blur-3xl opacity-40 absolute animate-pulse-glow"></div>
+                    <div id="td-art-frame" class="relative w-72 h-72 sm:w-80 sm:h-80 rounded-3xl glass-panel border border-white/20 flex flex-col items-center justify-center p-6 text-center shadow-2xl overflow-hidden">
+                        <!-- Custom uploaded cover image with Ken Burns motion -->
+                        <img id="td-cover-img" src="" alt="Track Cover" class="hidden absolute inset-0 w-full h-full object-cover animate-ken-burns opacity-90" />
+                        <!-- Dedicated Animated Universe Canvas (Constellations & Nebula) -->
+                        <canvas id="td-universe-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+                        <!-- Dark vignette overlay for text legibility -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/20 to-obsidian/40 pointer-events-none"></div>
+                        <!-- Animated Nebula Background -->
+                        <div class="absolute inset-0 opacity-30 animate-pulse-glow" id="td-art-bg"></div>
+                        <!-- Rotating Orbital Ring 1 -->
+                        <div id="td-orbit-1" class="absolute w-[88%] h-[88%] rounded-full border border-white/15 animate-spin-slow pointer-events-none">
+                            <div class="absolute -top-1 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_12px_#fff]"></div>
+                        </div>
+                        <!-- Rotating Orbital Ring 2 -->
+                        <div id="td-orbit-2" class="absolute w-[70%] h-[70%] rounded-full border border-dashed border-white/20 animate-spin-reverse pointer-events-none"></div>
+
+                        <!-- Central Animated SVG Emblem -->
+                        <svg class="w-24 h-24 sm:w-28 sm:h-28 mb-4 relative z-10 opacity-95 animate-float" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" id="td-art-svg">
+                            <circle cx="50" cy="50" r="34" stroke-dasharray="3 3" opacity="0.6"/>
+                            <circle cx="50" cy="50" r="22" opacity="0.9"/>
+                            <path d="M50 8 L54 20 L50 17 L46 20 Z" fill="currentColor"/>
+                            <path d="M50 92 L54 80 L50 83 L46 80 Z" fill="currentColor"/>
+                        </svg>
+                        <p id="td-art-num" class="font-serif text-3xl sm:text-4xl tracking-[0.25em] text-white relative z-10 drop-shadow-lg"></p>
+                        <p id="td-art-phase" class="text-[10px] tracking-[0.3em] uppercase text-slate-200 mt-2 relative z-10 drop-shadow"></p>
+                    </div>
+                </div>
+
+                <!-- Right: Track Metadata, 40s Preview Player -->
+                <div class="flex flex-col space-y-6">
+                    <div>
+                        <p id="td-display-date" class="text-[11px] tracking-[0.3em] uppercase text-slate-400 mb-2"></p>
+                        <p id="td-title-kr" class="font-kr text-xl sm:text-2xl text-slate-200 tracking-[0.12em] mb-1"></p>
+                        <h2 id="td-title-en" class="font-serif text-3xl sm:text-4xl tracking-[0.16em] text-metallic"></h2>
+                    </div>
+
+                    <div id="td-tagline-border" class="pl-4 border-l-2 border-slate-500">
+                        <p id="td-tagline-kr" class="font-kr text-sm text-slate-200"></p>
+                        <p id="td-tagline-en" class="text-xs text-slate-400 italic mt-1"></p>
+                    </div>
+
+                    <!-- Album Concept Story Card -->
+                    <div class="glass-panel rounded-2xl p-4 border border-white/10 flex items-start space-x-3.5">
+                        <div id="td-concept-dot" class="w-2.5 h-2.5 rounded-full mt-1.5 shrink-0 animate-pulse"></div>
+                        <div>
+                            <p class="text-[10px] tracking-[0.25em] uppercase text-slate-400 mb-1">달의 지배 [Lunar Reign] &bull; Visual Universe</p>
+                            <p class="text-xs text-slate-300 font-light leading-relaxed">
+                                Cada pista representa una fase distinta del eclipse lunar de Andrew Star. Explora las constelaciones en movimiento de este capítulo mientras escuchas el adelanto oficial.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 40-Second Audio Preview Player -->
+                    <div class="glass-panel rounded-2xl p-5 border border-white/10 space-y-4">
+                        <div class="flex items-center justify-between text-[10px] tracking-[0.22em] uppercase text-slate-400">
+                            <span>40s Official Preview</span>
+                            <span id="td-preview-range" class="font-mono text-slate-300">00:00 — 00:40</span>
+                        </div>
+
+                        <div class="flex items-center space-x-4">
+                            <button onclick="togglePreviewPlay()" aria-label="Play or pause preview" class="w-11 h-11 rounded-full bg-white text-obsidian flex items-center justify-center shrink-0 hover:bg-slate-200 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+                                <svg id="td-play-icon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </button>
+                            <div class="flex-1 space-y-1.5">
+                                <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                                    <div id="td-progress-bar" class="h-full w-0 bg-slate-200 transition-all duration-100"></div>
+                                </div>
+                                <div class="flex justify-between text-[10px] font-mono text-slate-400">
+                                    <span id="td-current-time">00:00</span>
+                                    <span>00:40</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p id="td-audio-status" class="text-[11px] text-slate-400 font-light">Official 40-second preview coming soon.</p>
+                    </div>
+
+                                    </div>
+            </div>
+        </div>
+    </div>
+
+        <script src="js/tracks.js"></script>
+    <script src="js/track-pages.js"></script>
+    <script src="js/countdown.js"></script>
+    <script src="js/presave.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/game-lunar-catch.js"></script>
+    <script src="js/game-eclipse-runner.js"></script>
+    <script src="js/game-lunar-crush.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

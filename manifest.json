@@ -1,0 +1,15 @@
+{
+  "name": "ANDREW STAR — NEW ALBUM",
+  "short_name": "ANDREW STAR",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#05070c",
+  "theme_color": "#05070c",
+  "icons": [
+    {
+      "src": "img/lunar-reign.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}
