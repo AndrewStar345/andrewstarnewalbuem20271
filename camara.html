@@ -17,7 +17,7 @@ video.hide{position:absolute;width:1px;height:1px;opacity:0}#result img,#result 
 <p>Tómate fotos y graba videos dentro del universo de Lunar Reign.<br>Nada se sube: todo queda en tu dispositivo.</p>
 <button class="main" id="allow">Permitir cámara</button><p id="msg" role="status"></p></section>
 <section id="live" hidden><video id="cam" class="hide" playsinline muted></video><canvas id="c" width="720" height="1280"></canvas>
-<small>Marco</small><div class="row" id="frames"></div><small>Efecto</small><div class="row" id="effects"></div><small>Frase</small><div class="row" id="phrases"></div>
+<small>Efecto de canción</small><div class="row" id="songs"></div><small>Marco</small><div class="row" id="frames"></div><small>Efecto</small><div class="row" id="effects"></div><small>Frase</small><div class="row" id="phrases"></div>
 <div class="row center"><button class="main" id="photo">Tomar foto</button><button class="main" id="rec">Grabar video</button><button id="flip">Girar cámara</button></div></section>
 <section id="result" hidden><div id="preview"></div>
 <div class="row center"><button class="main" id="save">Guardar</button><button id="back">Volver a la cámara</button></div>
@@ -33,6 +33,64 @@ const PHRASES=[['Sin frase'],['달의 지배','Lunar Reign'],['어둠이 삼켜�
 
 function chips(id,names,set){names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;if(!i)b.className='on';
   b.onclick=()=>{set(i);[...$(id).children].forEach(x=>x.className=x===b?'on':'')};$(id).appendChild(b)})}
+function drawTrackFx(c, w, h, color, num) {
+    const t = performance.now() / 1000, TAU = Math.PI * 2;
+    const rnd = i => { const v = Math.sin(i * 127.1) * 43758.5453; return v - Math.floor(v); };
+    const dot = (x, y, rad) => { c.beginPath(); c.arc(x, y, Math.max(0, rad), 0, TAU); c.fill(); };
+    const line = (...p) => { c.beginPath(); c.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); c.stroke(); };
+    c.save();
+    c.fillStyle = c.strokeStyle = c.shadowColor = color;
+    c.lineWidth = 2; c.globalAlpha = 0.45;
+    const cx = w / 2, cy = h * (w === h ? 0.5 : 0.3), R = Math.min(w, h) * 0.22;
+    if (num === '01') {            // eclipse total: disco oscuro que cruza una corona
+        c.shadowBlur = 50; dot(cx, cy, R);
+        c.shadowBlur = 0; c.globalAlpha = 1; c.fillStyle = '#05070c'; dot(cx + Math.sin(t * 0.35) * R * 0.7, cy, R * 0.97);
+    } else if (num === '02') {     // sombra de la luna: anillos de sombra que se expanden
+        for (let i = 0; i < 5; i++) { const p = (t * 0.12 + i / 5) % 1; c.globalAlpha = (1 - p) * 0.4; c.lineWidth = 14 * (1 - p); c.beginPath(); c.arc(cx, cy, R + p * R * 2.5, 0, TAU); c.stroke(); }
+    } else if (num === '03') {     // neon: barras de luz verticales
+        c.shadowBlur = 16;
+        for (let i = 0; i < 22; i++) { const x = rnd(i) * w, y = (t * (90 + rnd(i + 40) * 180) + rnd(i + 9) * h) % (h + 200) - 100; line(x, y, x, y + 40 + rnd(i + 3) * 90); }
+    } else if (num === '04') {     // fuego: brasas que suben
+        c.shadowBlur = 12;
+        for (let i = 0; i < 80; i++) { const p = (t * (0.06 + rnd(i) * 0.14) + rnd(i + 5)) % 1; c.globalAlpha = (1 - p) * 0.8; dot(rnd(i + 11) * w + Math.sin(t * 2 + i) * 18, h - p * h, (1 - p) * 4 + 1); }
+    } else if (num === '05') {     // electricidad: rayos
+        c.shadowBlur = 20;
+        for (let k = 0; k < 3; k++) {
+            const f = Math.floor(t * 7) + k * 31; if (rnd(f) < 0.55) continue;
+            const pts = []; let x = rnd(f + 1) * w;
+            for (let y = 0; y <= h * 0.7; y += h / 14) { x += (rnd(f + y) - 0.5) * 70; pts.push(x, y); }
+            line(...pts);
+        }
+    } else if (num === '06') {     // estatica: interferencia y senal
+        for (let i = 0; i < 260; i++) { const f = i + Math.floor(t * 12) * 7; c.fillRect(rnd(f) * w, rnd(f + 1) * h, rnd(f + 2) * 14 + 1, 1.5); }
+        const pts = []; for (let x = 0; x <= w; x += 8) pts.push(x, cy + Math.sin(x * 0.04 + t * 5) * 30 * Math.sin(x * 0.011 - t)); line(...pts);
+    } else if (num === '07') {     // lagrimas: lluvia de cristal
+        for (let i = 0; i < 70; i++) { const x = rnd(i) * w, y = (t * (120 + rnd(i + 2) * 160) + rnd(i + 7) * h) % h; line(x, y, x, y + 16); dot(x, y + 18, 2.2); }
+    } else if (num === '08') {     // afterglow: luces suaves flotando
+        for (let i = 0; i < 18; i++) { c.globalAlpha = 0.1 + 0.08 * Math.sin(t + i); c.shadowBlur = 40; dot(rnd(i) * w + Math.sin(t * 0.2 + i) * 40, rnd(i + 30) * h + Math.cos(t * 0.25 + i) * 30, 18 + rnd(i + 8) * 40); }
+    } else if (num === '09') {     // galaxia: espiral giratoria
+        for (let i = 0; i < 320; i++) { const d = (i / 320) * R * 2.4, a = (i % 3) * TAU / 3 + d * 0.025 + t * 0.25 + rnd(i) * 0.5; c.globalAlpha = 0.7 * (1 - i / 340); dot(cx + Math.cos(a) * d, cy + Math.sin(a) * d * 0.55, rnd(i + 4) * 2 + 0.5); }
+    } else if (num === '10') {     // corazon carmesi: latido
+        const p = (t % 1.1) / 1.1, beat = Math.exp(-((p - 0.1) ** 2) / 0.002) + 0.6 * Math.exp(-((p - 0.3) ** 2) / 0.002);
+        const k = R / 17 * (1 + beat * 0.18); c.shadowBlur = 20 + beat * 40; c.lineWidth = 3;
+        const pts = []; for (let a = 0; a <= TAU + 0.1; a += 0.1) pts.push(cx + k * 16 * Math.sin(a) ** 3, cy - k * (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a))); line(...pts);
+    }
+    c.restore();
+}
+
+
+// [numero, titulo, dia de estreno en enero 2027, color, frase coreano, frase ingles]
+const SONGS=[['01','Eclipse Mode',10,'#93c5fd'],['02','Shadow of the Moon',5,'#cbd5e1'],['03','Neon Shadows',1,'#c084fc'],['04','Crown of Fire',14,'#fb923c'],['05','Electric Veins',3,'#38bdf8'],['06','Whispers in the Static',16,'#94a3b8'],['07','Crown of Tears',8,'#e2e8f0'],['08','Afterglow',12,'#fbbf24'],['09','Spark of the Galaxy',19,'#a5b4fc'],['10','Crimson Heart',22,'#f87171']];
+let song=null;
+function drawSong(){
+  if(!song)return;const[num,,,color]=song;
+  g.save();g.globalCompositeOperation='soft-light';g.globalAlpha=.75;g.fillStyle=color;g.fillRect(0,0,W,H);g.restore();
+  if(num==='01'){g.save();g.strokeStyle=g.shadowColor=color;g.lineWidth=8;g.shadowBlur=45;g.beginPath();g.arc(W/2,H*.36,W*.42,0,7);g.stroke();
+    const a=performance.now()/1400;circle(W/2+Math.cos(a)*W*.42,H*.36+Math.sin(a)*W*.42,40,'#05070c');g.restore()}
+  else drawTrackFx(g,W,H,color,num);
+}
+const songBar=$('songs'),names=['Ninguna',...SONGS.map(x=>new Date()>=new Date(2027,0,x[2])?x[1]:`Secreta ${x[0]}`)];
+chips('songs',names,i=>song=i?SONGS[i-1]:null);
 chips('frames',FRAMES,i=>frame=i);chips('effects',EFFECTS.map(e=>e[0]),i=>effect=i);chips('phrases',PHRASES.map(p=>p[1]||p[0]),i=>phrase=i);
 
 async function openCamera(){
@@ -73,7 +131,7 @@ function draw(){
   g.save();if(facing==='user'){g.translate(W,0);g.scale(-1,1)}g.drawImage(video,(W-vw*k)/2,(H-vh*k)/2,vw*k,vh*k);g.restore();
   const [,mode,color,alpha]=EFFECTS[effect];
   if(mode){g.save();g.globalCompositeOperation=mode;g.globalAlpha=alpha;g.fillStyle=color;g.fillRect(0,0,W,H);g.restore()}
-  drawFrame(performance.now()/1000);
+  drawSong();drawFrame(performance.now()/1000);
   g.save();g.textAlign='center';g.shadowColor='#000';g.shadowBlur=14;
   if(phrase){fit(PHRASES[phrase][0],H-200,38,"'Noto Sans KR',sans-serif",'#fff');if(PHRASES[phrase][1])fit(PHRASES[phrase][1],H-150,28,'Cinzel,serif','#cbd5e1')}
   fit('ANDREW STAR · LUNAR REIGN',H-80,28,'Cinzel,serif','#e2e8f0');fit('2027.01.29',H-48,18,'Inter,sans-serif','#94a3b8');
