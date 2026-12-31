@@ -1206,7 +1206,7 @@ function drawTrackFx(c, w, h, color, num) {
     c.save();
     c.fillStyle = c.strokeStyle = c.shadowColor = color;
     c.lineWidth = 2; c.globalAlpha = 0.45;
-    const cx = w / 2, cy = h * 0.3, R = Math.min(w, h) * 0.22;
+    const cx = w / 2, cy = h * (w === h ? 0.5 : 0.3), R = Math.min(w, h) * 0.22;
     if (num === '01') {            // eclipse total: disco oscuro que cruza una corona
         c.shadowBlur = 50; dot(cx, cy, R);
         c.shadowBlur = 0; c.globalAlpha = 1; c.fillStyle = '#05070c'; dot(cx + Math.sin(t * 0.35) * R * 0.7, cy, R * 0.97);
@@ -1242,6 +1242,54 @@ function drawTrackFx(c, w, h, color, num) {
     }
     c.restore();
 }
+
+// La portada y el fondo de cada cancion se mueven con su audio
+let fxCtx, fxAnalyser, fxLevel = 0;
+function audioLevel() {
+    let v = 0;
+    if (fxAnalyser && !previewAudio.paused) {
+        const d = new Uint8Array(fxAnalyser.frequencyBinCount); fxAnalyser.getByteFrequencyData(d);
+        for (let i = 0; i < 24; i++) v += d[i] / 255 / 24;   // graves y ritmo
+    }
+    return fxLevel += (v - fxLevel) * 0.35;
+}
+function hookAudio() {
+    if (fxCtx) return fxCtx.resume();
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC || location.protocol === 'file:') return;
+    fxCtx = new AC(); fxAnalyser = fxCtx.createAnalyser(); fxAnalyser.fftSize = 256;
+    fxCtx.createMediaElementSource(previewAudio).connect(fxAnalyser); fxAnalyser.connect(fxCtx.destination);
+    fxCtx.resume();
+}
+const basePlay = togglePreviewPlay;
+togglePreviewPlay = () => { hookAudio(); basePlay(); };
+
+(() => {
+    const img = document.getElementById('td-cover-img'), canvas = document.createElement('canvas');
+    canvas.id = 'td-cover-fx'; canvas.width = canvas.height = 600;
+    canvas.className = 'absolute inset-0 w-full h-full';
+    canvas.style.pointerEvents = 'none';
+    img.after(canvas);
+    const c = canvas.getContext('2d');
+    (function draw() {
+        requestAnimationFrame(draw);
+        const num = currentOpenTrackNum;
+        // si subiste una imagen para la cancion, se muestra la tuya
+        canvas.style.display = num && !(img.complete && img.naturalWidth && !img.classList.contains('hidden')) ? '' : 'none';
+        if (canvas.style.display) return;
+        const color = tracksData.find(t => t.num === num)?.color || '#60a5fa', level = audioLevel();
+        const glow = c.createRadialGradient(300, 300, 20, 300, 300, 420);
+        glow.addColorStop(0, color); glow.addColorStop(1, '#05070c');
+        c.fillStyle = '#05070c'; c.fillRect(0, 0, 600, 600);
+        c.globalAlpha = 0.2 + level * 0.6; c.fillStyle = glow; c.fillRect(0, 0, 600, 600); c.globalAlpha = 1;
+        const art = document.getElementById('hero-cover-img'), size = 390 * (1 + level * 0.18);
+        if (art.complete && art.naturalWidth) c.drawImage(art, 300 - size / 2, 300 - size / 2, size, size);
+        c.save(); c.translate(300, 300); c.scale(1 + level * 0.25, 1 + level * 0.25); c.translate(-300, -300);
+        drawTrackFx(c, 600, 600, color, num);
+        drawTrackFx(c, 600, 600, color, num);
+        c.restore();
+    })();
+})();
 </script>
     <script>
 /* =========================================================
@@ -2189,7 +2237,7 @@ window.onload = function() {
 
 </script>
     <script>
-// MODO DUEÑO. Se activa abriendo la pagina con ?owner y pegando tu token de GitHub.
+// MODO DUEÑO. Solo se activa abriendo la pagina con ?owner.
 // La seguridad la pone GitHub: sin un token con permiso de escritura no se puede subir nada.
 (() => {
 const REPO = 'andrewstar345/andrewstarnewalbuem20271', KEY = 'lr_owner_token';
@@ -2278,6 +2326,7 @@ function panel(token) {
 }
 
 window.addEventListener('load', async () => {
+    if (!new URLSearchParams(location.search).has('owner')) return; // sin ?owner se ve como visitante
     let token = store.get();
     if (!token && new URLSearchParams(location.search).has('owner')) token = (prompt('Pega tu token de GitHub') || '').trim();
     if (!token) return;
