@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#05070c"><title>Juegos · ANDREW STAR — LUNAR REIGN</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 10%,#17223c,#05070c 60%);color:#e2e8f0;font:300 14px Inter,sans-serif;text-align:center;min-height:100vh}
+main{max-width:440px;margin:0 auto;padding:14px}a{color:#94a3b8;text-decoration:none;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+h1{font:500 22px Cinzel,serif;letter-spacing:.2em;margin:12px 0 4px}
+button,select{font:500 12px Inter,sans-serif;letter-spacing:.08em;color:#e2e8f0;background:#111a2e;border:1px solid #ffffff2a;border-radius:24px;padding:10px 14px;margin:4px;cursor:pointer}
+button.on{background:#e2e8f0;color:#05070c}canvas{width:100%;max-height:68vh;object-fit:contain;touch-action:none;border:1px solid #ffffff22;border-radius:16px;background:#05070c;user-select:none}
+p{color:#94a3b8;min-height:20px}
+</style></head><body><main>
+<a href="./">&larr; Álbum</a> &nbsp;·&nbsp; <a href="camara.html">Cámara</a> &nbsp;·&nbsp; <a href="admin.html">Admin</a>
+<h1>SALA DE JUEGOS</h1>
+<div id="tabs"><button data-g="beat">Lunar Beat</button><button data-g="boss">Guardián del Eclipse</button><button data-g="memory">Constelaciones</button></div>
+<p id="help"></p><select id="song" aria-label="Canción"></select>
+<canvas id="c" width="400" height="640"></canvas>
+<button id="play">Jugar</button><p id="best"></p>
+</main><script>
+const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d'),W=400,H=640;
+let game='beat',running=false,raf,ac,t0,last,s,sources=[];
+const HELP={beat:'Toca el carril cuando la nota llegue a la línea. Teclas D F J K.',boss:'Arrastra para mover tu corona. Dispara sola. Esquiva el fuego y vence 3 fases.',memory:'Mira el orden en que brillan las estrellas y repítelo.'};
+const SONGS=[['03','NEON SHADOWS',1],['05','ELECTRIC VEINS',3],['02','SHADOW OF THE MOON',5],['07','CROWN OF TEARS',8],['01','ECLIPSE MODE',10],['08','AFTERGLOW',12],['04','CROWN OF FIRE',14],['06','WHISPERS IN THE STATIC',16],['09','SPARK OF THE GALAXY',19],['10','CRIMSON HEART',22]];
+$('song').add(new Option('Ritmo lunar (práctica)',''));
+SONGS.filter(x=>new Date()>=new Date(2027,0,x[2])).forEach(x=>$('song').add(new Option(x[1],x[0])));
+
+const circle=(x,y,r,col)=>{g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+const text=(str,x,y,size=18,col='#e2e8f0')=>{g.fillStyle=col;g.textAlign='center';g.font=`500 ${size}px Cinzel,serif`;g.fillText(str,x,y)};
+function sky(t){g.fillStyle='#05070c';g.fillRect(0,0,W,H);for(let i=0;i<70;i++)circle((i*97)%W,(i*173+t*12*(1+i%3))%H,i%3*.5+.5,'#94a3b877')}
+function tone(f,when,dur,type='sine',vol=.15){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(vol,when);v.gain.exponentialRampToValueAtTime(.001,when+dur);o.connect(v).connect(ac.destination);o.start(when);o.stop(when+dur);sources.push(o)}
+const score=()=>+(()=>{try{return localStorage.getItem('lr_best_'+game)}catch(e){return 0}})()||0;
+function end(title,points){running=false;cancelAnimationFrame(raf);stopSound();
+  if(points>score())try{localStorage.setItem('lr_best_'+game,points)}catch(e){}
+  g.fillStyle='#05070cdd';g.fillRect(0,0,W,H);text(title,W/2,290,24);text(points+' puntos',W/2,335,20,'#93c5fd');showBest();$('play').textContent='Jugar otra vez'}
+function stopSound(){sources.forEach(o=>{try{o.stop()}catch(e){}});sources=[]}
+const showBest=()=>$('best').textContent='Tu récord: '+score();
+
+/* ---------- 1. Lunar Beat ---------- */
+async function startBeat(){
+  const id=$('song').value;let buf=null;
+  if(id){try{const r=await fetch(id+'.wav');if(r.ok)buf=await ac.decodeAudioData(await r.arrayBuffer())}catch(e){}
+    $('help').textContent=buf?HELP.beat:'Esa canción aún no tiene audio publicado: suena el ritmo de práctica.'}
+  const times=[];
+  if(buf){ // notas donde la energía sube
+    const d=buf.getChannelData(0),n=Math.floor(buf.sampleRate*.05),e=[];
+    for(let i=0;i+n<d.length;i+=n){let x=0;for(let j=i;j<i+n;j++)x+=d[j]*d[j];e.push(Math.sqrt(x/n))}
+    let prev=-1;
+    for(let i=4;i<e.length-1;i++){const avg=(e[i-1]+e[i-2]+e[i-3]+e[i-4])/4,t=i*.05;if(e[i]>avg*1.18&&e[i]>.02&&t-prev>.32){times.push(t);prev=t}}
+  }
+  if(times.length<20){times.length=0;for(let t=0;t<38;t+=.5)if(t%4!==3.5)times.push(t)}
+  t0=ac.currentTime+2;
+  if(buf){const src=ac.createBufferSource();src.buffer=buf;src.connect(ac.destination);src.start(t0);sources.push(src)}
+  else for(let i=0;i<80;i++){tone(i%2?110:65,t0+i*.5,.25,'triangle',.3);tone([440,523,659,587][Math.floor(i/8)%4],t0+i*.5,.3)}
+  s={notes:times.map((t,i)=>({t,l:(i*7+Math.floor(t*3))%4})),points:0,combo:0,max:0,hits:0,msg:'',length:buf?buf.duration:40};
+}
+function hit(lane){if(!running||game!=='beat'||!s)return;const t=ac.currentTime-t0;
+  const n=s.notes.find(n=>!n.done&&n.l===lane&&Math.abs(n.t-t)<.18);s.flash=[lane,t];
+  if(!n){s.combo=0;return}n.done=true;const perfect=Math.abs(n.t-t)<.08;s.hits++;s.combo++;s.max=Math.max(s.max,s.combo);
+  s.points+=(perfect?100:50)*(1+Math.floor(s.combo/10));s.msg=perfect?'PERFECTO':'BIEN'}
+function drawBeat(){const t=ac.currentTime-t0;sky(t);
+  for(let l=0;l<4;l++){g.fillStyle=s.flash&&s.flash[0]===l&&t-s.flash[1]<.12?'#3b82f655':'#ffffff08';g.fillRect(l*100+4,0,92,H);circle(l*100+50,540,34,'#ffffff18');text('DFJK'[l],l*100+50,620,14,'#64748b')}
+  g.fillStyle='#93c5fd';g.fillRect(0,539,W,2);
+  s.notes.forEach(n=>{if(n.done)return;const y=540-(n.t-t)*320;if(n.t-t<-.18){n.done=true;s.combo=0;s.msg='FALLO';return}
+    if(y>-30){const x=n.l*100+50;circle(x,y,26,'#e2e8f0');circle(x+10,y-6,22,'#1e3a8a')}});
+  text(s.points,W/2,40,26);text(s.combo>1?'COMBO x'+s.combo:'',W/2,68,14,'#93c5fd');text(s.msg,W/2,470,18);
+  if(t<0)text(Math.ceil(-t),W/2,300,60);
+  if(t>s.length+.5)end(s.hits/s.notes.length>.8?'¡REINADO TOTAL!':'FIN DE LA CANCIÓN',s.points)}
+
+/* ---------- 2. Guardián del Eclipse ---------- */
+function startBoss(){s={x:200,y:560,lives:3,hp:100,phase:1,points:0,shots:[],fire:[],next:0,shoot:0,safe:0,time:0}}
+function drawBoss(dt){s.time+=dt;const t=s.time,bx=200+Math.sin(t*(.6+s.phase*.25))*130,by=110;sky(t);
+  if(t>s.shoot){s.shoot=t+.2;s.shots.push({x:s.x,y:s.y-20})}
+  if(t>s.next){s.next=t+1.25-s.phase*.2;const n=5+s.phase*3;
+    for(let i=0;i<n;i++){const a=s.phase===1?Math.PI*(.2+.6*i/(n-1)):s.phase===2?Math.PI*2*i/n+t:Math.atan2(s.y-by,s.x-bx)+(i-(n-1)/2)*.16,v=110+s.phase*30;s.fire.push({x:bx,y:by,vx:Math.cos(a)*v,vy:Math.sin(a)*v})}}
+  s.shots.forEach(p=>{p.y-=520*dt;circle(p.x,p.y,4,'#bfdbfe');if(Math.hypot(p.x-bx,p.y-by)<48){p.y=-99;s.hp-=1.6;s.points+=10}});
+  s.shots=s.shots.filter(p=>p.y>0);
+  s.fire.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;circle(p.x,p.y,7,['#60a5fa','#c084fc','#f87171'][s.phase-1]);
+    if(t>s.safe&&Math.hypot(p.x-s.x,p.y-s.y)<14){s.lives--;s.safe=t+1.5}});
+  s.fire=s.fire.filter(p=>p.x>-10&&p.x<W+10&&p.y>-10&&p.y<H+10);
+  g.save();g.shadowColor=['#60a5fa','#c084fc','#f87171'][s.phase-1];g.shadowBlur=45;circle(bx,by,48,'#e2e8f0');g.shadowBlur=0;circle(bx+Math.sin(t)*10,by,45,'#0b1020');g.restore();
+  circle(bx-15,by-5,5,'#f87171');circle(bx+15,by-5,5,'#f87171');
+  if(t>s.safe||Math.floor(t*10)%2){g.fillStyle='#e2e8f0';g.beginPath();[[-20,12],[-24,-12],[-10,0],[0,-20],[10,0],[24,-12],[20,12]].forEach(([a,b],i)=>g[i?'lineTo':'moveTo'](s.x+a,s.y+b));g.fill();circle(s.x,s.y+2,4,'#2563eb')}
+  g.fillStyle='#334155';g.fillRect(50,24,300,8);g.fillStyle='#f87171';g.fillRect(50,24,3*Math.max(0,s.hp),8);
+  text('FASE '+s.phase+' / 3',200,54,13);text('♥'.repeat(Math.max(0,s.lives)),50,620,20,'#f87171');text(s.points,340,620,18);
+  if(s.lives<=0)return end('EL ECLIPSE VENCIÓ',s.points);
+  if(s.hp<=0){if(s.phase===3)return end('¡REINO LIBERADO!',s.points+s.lives*1000);s.phase++;s.hp=100;s.fire=[];s.next=t+1.5}}
+
+/* ---------- 3. Constelaciones ---------- */
+const STARS=[[80,160],[200,110],[320,170],[110,300],[290,310],[200,400],[90,480],[310,490],[200,240]],NOTES=[262,294,330,392,440,523,587,659,784];
+function startMemory(){s={seq:[],step:0,lives:3,round:0,lit:{},show:[],locked:0,time:0};nextRound()}
+function nextRound(){s.round++;let n;do n=Math.floor(Math.random()*9);while(n===s.seq[s.seq.length-1]);s.seq.push(n);if(s.round===1){s.seq.push((n+4)%9,(n+2)%9)}replay()}
+function replay(){s.step=0;const gap=Math.max(.3,.65-s.round*.03);s.show=s.seq.map((n,i)=>({n,at:s.time+1+i*gap,dur:gap*.7}));s.locked=s.time+1+s.seq.length*gap}
+function light(n,dur){s.lit[n]=s.time+dur;tone(NOTES[n],ac.currentTime,.4)}
+function pick(x,y){if(!running||game!=='memory'||s.time<s.locked)return;
+  const n=STARS.findIndex(p=>Math.hypot(p[0]-x,p[1]-y)<40);if(n<0)return;light(n,.25);
+  if(n!==s.seq[s.step]){s.lives--;if(!s.lives)return end('LAS ESTRELLAS SE APAGARON',(s.round-1)*100);replay();return}
+  if(++s.step===s.seq.length){if(s.round===10)return end('¡CIELO COMPLETO!',1000+s.lives*200);nextRound()}}
+function drawMemory(dt){s.time+=dt;sky(s.time*.2);
+  s.show.filter(x=>s.time>=x.at).forEach(x=>light(x.n,x.dur));s.show=s.show.filter(x=>s.time<x.at);
+  g.strokeStyle='#93c5fd88';g.lineWidth=1.5;g.beginPath();s.seq.slice(0,s.step).forEach((n,i)=>g[i?'lineTo':'moveTo'](...STARS[n]));g.stroke();
+  STARS.forEach(([x,y],i)=>{const on=s.lit[i]>s.time;g.save();g.shadowColor='#93c5fd';g.shadowBlur=on?40:8;circle(x,y,on?26:15,on?'#fff':'#475569');g.restore()});
+  text('RONDA '+s.round+' / 10',200,45);text(s.time<s.locked?'Observa...':'Tu turno',200,570,16,'#93c5fd');text('♥'.repeat(s.lives),200,610,20,'#f87171')}
+
+function frame(now){if(!running)return;const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(game==='beat')drawBeat();else if(game==='boss')drawBoss(dt);else drawMemory(dt);
+  if(running)raf=requestAnimationFrame(frame)}
+function select(id){running=false;cancelAnimationFrame(raf);stopSound();game=id;s=null;
+  document.querySelectorAll('[data-g]').forEach(b=>b.className=b.dataset.g===id?'on':'');
+  $('help').textContent=HELP[id];$('song').hidden=id!=='beat';$('play').textContent='Jugar';$('play').disabled=false;sky(0);text($('tabs').querySelector('.on').textContent,200,320,24);showBest()}
+$('play').onclick=async()=>{const id=game;select(id);$('play').disabled=true;ac=ac||new (window.AudioContext||window.webkitAudioContext)();await ac.resume();
+  if(id==='beat')await startBeat();else if(id==='boss')startBoss();else startMemory();
+  if(id!==game)return stopSound();
+  $('play').disabled=false;$('play').textContent='Reiniciar';running=true;last=performance.now();raf=requestAnimationFrame(frame);c.scrollIntoView({block:'center',behavior:'smooth'})};
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>select(b.dataset.g));
+function pos(e){const r=c.getBoundingClientRect(),k=Math.min(r.width/W,r.height/H);return[(e.clientX-r.left-(r.width-W*k)/2)/k,(e.clientY-r.top-(r.height-H*k)/2)/k]}
+function move(x,y){if(game==='boss'&&s){s.x=Math.max(24,Math.min(W-24,x));s.y=Math.max(200,Math.min(H-24,y-40))}}
+c.onpointerdown=e=>{const[x,y]=pos(e);if(game==='beat')hit(Math.floor(x/100));else if(game==='memory')pick(x,y);else move(x,y)};
+c.onpointermove=e=>{if(e.pressure>0||e.pointerType==='mouse')move(...pos(e))};
+addEventListener('keydown',e=>{const l='dfjk'.indexOf(e.key.toLowerCase());if(l>=0&&!e.repeat)hit(l)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)select(game)});
+select('beat');
+</script></body></html>
