@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrew Star · Kit de prensa y créditos · Lunar Reign</title>
+<meta name="description" content="Kit de prensa y créditos de Andrew Star, Lunar Reign, 1er mini álbum. Bluemoon Records. Lanzamiento: 29 de enero de 2027.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;500&family=Noto+Sans+KR:wght@300&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#05070c;color:#e2e8f0;font:300 16px/1.6 Inter,'Noto Sans KR',sans-serif}main{max-width:680px;margin:0 auto;padding:28px 18px}
+h1,h2{font-family:Cinzel,serif;font-weight:500;letter-spacing:.14em}h1{margin:8px 0 0}h2{font-size:17px;margin-top:34px;border-bottom:1px solid #26304a;padding-bottom:6px}
+a{color:#93c5fd}img{width:100%;border-radius:14px}table{width:100%;border-collapse:collapse}td{padding:6px 8px 6px 0;border-bottom:1px solid #1b2338;vertical-align:top}
+button{background:#e2e8f0;color:#05070c;border:0;border-radius:20px;padding:9px 18px;cursor:pointer}
+@media print{body{background:#fff;color:#000}a{color:#000}.no{display:none}td,h2{border-color:#999}}
+</style></head><body><main>
+<p class="no"><a href="./">&larr; Volver al álbum</a> · <button onclick="print()">Guardar como PDF</button></p>
+<h1>ANDREW STAR</h1><p>LUNAR REIGN · 달의 지배 · 1er mini álbum</p>
+<img class="no" src="portada.jpg" alt="Portada de Lunar Reign" onerror="this.remove()">
+<h2>Ficha del lanzamiento</h2><table>
+<tr><td>Artista</td><td>Andrew Star</td></tr><tr><td>Nombre legal</td><td>Andrés Felipe Rodríguez Otalora</td></tr>
+<tr><td>Álbum</td><td>Lunar Reign (달의 지배)</td></tr><tr><td>Formato</td><td>Mini álbum, 10 canciones</td></tr>
+<tr><td>Sello discográfico</td><td>Bluemoon Records</td></tr><tr><td>Distribución</td><td>Symphonic Distribution</td></tr>
+<tr><td>Lanzamiento</td><td>29 de enero de 2027</td></tr></table>
+<h2>Presentación</h2>
+<p><b>Lunar Reign</b> es el primer mini álbum de Andrew Star, publicado por Bluemoon Records. Reúne 10 canciones alrededor de un universo de lunas, eclipses, coronas y constelaciones, y se estrena el 29 de enero de 2027. Antes del lanzamiento, los títulos se revelan uno a uno durante enero en la página oficial.</p>
+<h2>Canciones reveladas</h2><table id="tracks"></table>
+<h2>Créditos</h2><table><tr><td>Artista principal</td><td>Andrew Star</td></tr><tr><td>Sello</td><td>Bluemoon Records</td></tr></table>
+<h2>Enlaces oficiales</h2><p><a href="./">Página del álbum</a></p>
+<p><small>© 2027 Bluemoon Records</small></p>
+</main><script>
+const T=[['03','Neon Shadows',1],['05','Electric Veins',3],['02','Shadow of the Moon',5],['07','Crown of Tears',8],['01','Eclipse Mode',10],['08','Afterglow',12],['04','Crown of Fire',14],['06','Whispers in the Static',16],['09','Spark of the Galaxy',19],['10','Crimson Heart',22]];
+const out=T.filter(t=>new Date()>=new Date(2027,0,t[2])).sort().map(t=>`<tr><td>${t[0]}</td><td>${t[1]}</td></tr>`);
+document.getElementById('tracks').innerHTML=out.join('')||'<tr><td>La primera canción se revela el 1 de enero de 2027.</td></tr>';
+</script></body></html>
