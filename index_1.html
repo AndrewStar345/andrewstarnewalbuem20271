@@ -249,11 +249,11 @@ tailwind.config = {
                     <a href="#tracklist" class="hover:text-white transition-colors">Tracklist</a>
                     <a href="#schedule" class="hover:text-white transition-colors">Schedule</a>
                     <a href="#game" class="hover:text-blue-300 transition-colors">Mini-Game</a>
-                    <a href="camara.html" class="hover:text-blue-300 transition-colors">Cámara</a>
-                    <a href="juegos.html" class="hover:text-blue-300 transition-colors">Juegos</a>
+                    <a href="camara.html" class="hover:text-blue-300 transition-colors">Camera</a>
+                    <a href="juegos.html" class="hover:text-blue-300 transition-colors">Games</a>
                 </nav>
-                <a href="juegos.html" class="sm:hidden ml-auto mr-1 px-2.5 py-1.5 rounded-full border border-blue-300/40 text-[10px] uppercase text-blue-200">Juegos</a>
-                <a href="camara.html" class="sm:hidden mr-1 px-3 py-1.5 rounded-full border border-blue-300/40 text-[10px] tracking-[0.18em] uppercase text-blue-200">Cámara</a>
+                <a href="juegos.html" class="sm:hidden ml-auto mr-1 px-2.5 py-1.5 rounded-full border border-blue-300/40 text-[10px] uppercase text-blue-200">Games</a>
+                <a href="camara.html" class="sm:hidden mr-1 px-3 py-1.5 rounded-full border border-blue-300/40 text-[10px] tracking-[0.18em] uppercase text-blue-200">Camera</a>
                 <button onclick="openPreSaveModal()" class="px-4 py-1.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/15 text-[10px] tracking-[0.22em] uppercase text-slate-200 transition-all">
                     Pre-Save
                 </button>
@@ -401,7 +401,7 @@ tailwind.config = {
                 <p class="text-[11px] tracking-[0.35em] uppercase text-blue-300 mb-2">Interactive Experience &bull; <span class="font-kr">달의 지배</span></p>
                 <h2 class="font-serif text-3xl sm:text-4xl tracking-[0.22em] text-metallic mb-3">LUNAR CATCH</h2>
                 <p class="text-xs sm:text-sm text-slate-400 font-light tracking-wide">
-                    Mueve la Corona Lunar para atrapar las estrellas y evitar los eclipses oscuros.
+                    Move the Lunar Crown to catch the stars and dodge the dark eclipses.
                 </p>
             </div>
 
@@ -423,24 +423,24 @@ tailwind.config = {
 
                     <!-- Start / Game Over Overlay -->
                     <div id="game-overlay" class="absolute inset-0 bg-obsidian/80 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center">
-                        <p id="game-overlay-sub" class="text-[10px] tracking-[0.3em] uppercase text-blue-300 mb-2">Andrew Star Arcade &bull; Juego 01</p>
+                        <p id="game-overlay-sub" class="text-[10px] tracking-[0.3em] uppercase text-blue-300 mb-2">Andrew Star Arcade &bull; Game 01</p>
                         <h3 id="game-overlay-title" class="font-serif text-2xl sm:text-3xl tracking-[0.2em] text-white mb-2">LUNAR CATCH</h3>
                         <div id="game-overlay-msg" class="text-xs text-slate-300 font-light max-w-xs mb-5 leading-relaxed space-y-1.5 bg-white/[0.04] border border-white/10 rounded-xl p-3 text-left">
-                            <p><strong class="text-white">Objetivo:</strong> Atrapa <span class="text-blue-300">estrellas (+10)</span> y <span class="text-amber-300">gemas (+30)</span> con la Corona Lunar.</p>
-                            <p><strong class="text-rose-300">Evita:</strong> Los meteoros oscuros (te quitan 1 vida).</p>
-                            <p><strong class="text-slate-200">Controles:</strong> Mouse, deslizar dedo o flechas &larr; &rarr;.</p>
+                            <p><strong class="text-white">Goal:</strong> Catch <span class="text-blue-300">stars (+10)</span> and <span class="text-amber-300">gems (+30)</span> with the Lunar Crown.</p>
+                            <p><strong class="text-rose-300">Avoid:</strong> Dark meteors (they take 1 life).</p>
+                            <p><strong class="text-slate-200">Controls:</strong> Mouse, swipe or arrows &larr; &rarr;.</p>
                         </div>
                         <button onclick="startLunarGame()" class="px-8 py-3 rounded-full bg-gradient-to-r from-blue-400 via-white to-slate-200 text-obsidian font-semibold text-xs tracking-[0.25em] uppercase shadow-[0_0_25px_rgba(147,197,253,0.4)] hover:scale-105 transition-all">
-                            Jugar Ahora
+                            Play Now
                         </button>
                     </div>
                 </div>
 
                 <!-- Controls Row Outside Canvas -->
                 <div class="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
-                    <span class="text-[10px] tracking-[0.18em] uppercase text-slate-500">Controles: Mouse, Dedo o Flechas &larr; &rarr;</span>
+                    <span class="text-[10px] tracking-[0.18em] uppercase text-slate-500">Controls: Mouse, Touch or Arrows &larr; &rarr;</span>
                     <button onclick="startLunarGame()" class="px-4 py-1.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/15 text-[10px] tracking-[0.2em] uppercase text-slate-300 transition-colors">
-                        Reiniciar
+                        Restart
                     </button>
                 </div>
             </div>
@@ -449,10 +449,10 @@ tailwind.config = {
         <!-- 3.6) SECOND COSMIC MINI-GAME: ECLIPSE RUNNER (PRODUCED SPACE SHOOTER) -->
         <section id="eclipse-game" class="pb-24 px-4 sm:px-8 max-w-3xl mx-auto w-full">
             <div class="text-center mb-10 reveal">
-                <p class="text-[11px] tracking-[0.35em] uppercase text-purple-300 mb-2">Advanced Arcade &bull; Juego 02</p>
+                <p class="text-[11px] tracking-[0.35em] uppercase text-purple-300 mb-2">Advanced Arcade &bull; Game 02</p>
                 <h2 class="font-serif text-3xl sm:text-4xl tracking-[0.22em] text-metallic mb-3">ECLIPSE RUNNER</h2>
                 <p class="text-xs sm:text-sm text-slate-400 font-light tracking-wide">
-                    Pilota la nave de la Corona Lunar, destruye fragmentos de eclipse y sobrevive a las oleadas.
+                    Pilot the Lunar Crown ship, destroy eclipse fragments and survive the waves.
                 </p>
             </div>
 
@@ -478,24 +478,24 @@ tailwind.config = {
 
                     <!-- Start / Instructions / Game Over Overlay -->
                     <div id="er-overlay" class="absolute inset-0 bg-obsidian/85 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center">
-                        <p id="er-overlay-sub" class="text-[10px] tracking-[0.3em] uppercase text-purple-300 mb-1.5">Andrew Star Arcade &bull; Juego 02</p>
+                        <p id="er-overlay-sub" class="text-[10px] tracking-[0.3em] uppercase text-purple-300 mb-1.5">Andrew Star Arcade &bull; Game 02</p>
                         <h3 id="er-overlay-title" class="font-serif text-2xl sm:text-3xl tracking-[0.2em] text-white mb-2">ECLIPSE RUNNER</h3>
                         <div id="er-overlay-msg" class="text-xs text-slate-300 font-light max-w-sm mb-5 leading-relaxed space-y-1.5 bg-white/[0.04] border border-purple-300/20 rounded-xl p-3.5 text-left">
-                            <p><strong class="text-white">Objetivo:</strong> Destruye los meteoros y naves oscuras antes de que bajen tu escudo.</p>
-                            <p><strong class="text-amber-300">Power-ups:</strong> Recoge cápsulas <span class="text-emerald-300">verdes (+escudo)</span> y <span class="text-cyan-300">azules (disparo doble)</span>.</p>
-                            <p><strong class="text-slate-200">Controles:</strong> Mouse, deslizar dedo o flechas &larr; &rarr; (el láser dispara automático).</p>
+                            <p><strong class="text-white">Goal:</strong> Destroy meteors and dark ships before they drain your shield.</p>
+                            <p><strong class="text-amber-300">Power-ups:</strong> Collect <span class="text-emerald-300">green capsules (+shield)</span> and <span class="text-cyan-300">blue ones (double shot)</span>.</p>
+                            <p><strong class="text-slate-200">Controls:</strong> Mouse, swipe or arrows &larr; &rarr; (the laser fires automatically).</p>
                         </div>
                         <button onclick="startEclipseRunner()" class="px-8 py-3 rounded-full bg-gradient-to-r from-purple-400 via-white to-blue-300 text-obsidian font-semibold text-xs tracking-[0.25em] uppercase shadow-[0_0_25px_rgba(192,132,252,0.45)] hover:scale-105 transition-all">
-                            Iniciar Misión
+                            Start Mission
                         </button>
                     </div>
                 </div>
 
                 <!-- Controls Row Outside Canvas -->
                 <div class="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
-                    <span class="text-[10px] tracking-[0.18em] uppercase text-slate-500">Controles: Mouse, Dedo o Flechas &larr; &rarr; &bull; Auto-Fire</span>
+                    <span class="text-[10px] tracking-[0.18em] uppercase text-slate-500">Controls: Mouse, Touch or Arrows &larr; &rarr; &bull; Auto-Fire</span>
                     <button onclick="startEclipseRunner()" class="px-4 py-1.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/15 text-[10px] tracking-[0.2em] uppercase text-slate-300 transition-colors">
-                        Reiniciar
+                        Restart
                     </button>
                 </div>
             </div>
@@ -504,10 +504,10 @@ tailwind.config = {
         <!-- 3.7) THIRD COSMIC MINI-GAME: LUNAR CRUSH (MATCH-3 WITH LEVELS) -->
         <section id="lunar-crush" class="pb-24 px-4 sm:px-8 max-w-2xl mx-auto w-full">
             <div class="text-center mb-10 reveal">
-                <p class="text-[11px] tracking-[0.35em] uppercase text-amber-300 mb-2">Puzzle Arcade &bull; Juego 03</p>
+                <p class="text-[11px] tracking-[0.35em] uppercase text-amber-300 mb-2">Puzzle Arcade &bull; Game 03</p>
                 <h2 class="font-serif text-3xl sm:text-4xl tracking-[0.22em] text-metallic mb-3">LUNAR CRUSH</h2>
                 <p class="text-xs sm:text-sm text-slate-400 font-light tracking-wide">
-                    Combina 3 o más símbolos del universo de <span class="font-kr text-slate-200">달의 지배</span> y supera los 10 niveles.
+                    Match 3 or more symbols from the universe of <span class="font-kr text-slate-200">달의 지배</span> and beat all 10 levels.
                 </p>
             </div>
 
@@ -515,11 +515,11 @@ tailwind.config = {
                 <!-- HUD -->
                 <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs tracking-[0.18em] uppercase mb-4 px-2">
                     <div class="flex items-center space-x-3 sm:space-x-4">
-                        <span class="text-slate-400">Nivel: <strong id="lc-level" class="text-amber-300 font-serif text-sm ml-1">1</strong>/10</span>
+                        <span class="text-slate-400">Level: <strong id="lc-level" class="text-amber-300 font-serif text-sm ml-1">1</strong>/10</span>
                         <span class="text-slate-400">Pts: <strong id="lc-score" class="text-white font-serif text-sm ml-1">0</strong>/<span id="lc-target">120</span></span>
                     </div>
                     <div class="flex items-center space-x-2">
-                        <span class="text-slate-400">Movs: <strong id="lc-moves" class="text-blue-300 font-serif text-sm ml-1">15</strong></span>
+                        <span class="text-slate-400">Moves: <strong id="lc-moves" class="text-blue-300 font-serif text-sm ml-1">15</strong></span>
                     </div>
                 </div>
 
@@ -529,24 +529,24 @@ tailwind.config = {
 
                     <!-- Start / Level Complete / Game Over Overlay -->
                     <div id="lc-overlay" class="absolute inset-0 bg-obsidian/90 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center z-10">
-                        <p id="lc-overlay-sub" class="text-[10px] tracking-[0.3em] uppercase text-amber-300 mb-1.5">Andrew Star Puzzle &bull; Juego 03</p>
+                        <p id="lc-overlay-sub" class="text-[10px] tracking-[0.3em] uppercase text-amber-300 mb-1.5">Andrew Star Puzzle &bull; Game 03</p>
                         <h3 id="lc-overlay-title" class="font-serif text-2xl sm:text-3xl tracking-[0.2em] text-white mb-2">LUNAR CRUSH</h3>
                         <div id="lc-overlay-msg" class="text-xs text-slate-300 font-light max-w-xs mb-5 leading-relaxed space-y-1.5 bg-white/[0.04] border border-amber-300/20 rounded-xl p-3 text-left">
-                            <p><strong class="text-white">Objetivo:</strong> Supera los <strong class="text-amber-300">10 niveles</strong> y descubre una pista de cada canción al ganar.</p>
-                            <p><strong class="text-amber-300">Bomba Cósmica (💣):</strong> Combina <strong>4 o más</strong> figuras para crear una bomba. Tócala para explotar 3×3.</p>
-                            <p><strong class="text-slate-200">Progresión:</strong> Cada nivel desbloquea nuevas figuras del universo Lunar Reign.</p>
+                            <p><strong class="text-white">Goal:</strong> Beat the <strong class="text-amber-300">10 levels</strong> and unlock a hint about each song as you win.</p>
+                            <p><strong class="text-amber-300">Cosmic Bomb (💣):</strong> Match <strong>4 or more</strong> pieces to create a bomb. Tap it to blast a 3×3 area.</p>
+                            <p><strong class="text-slate-200">Progression:</strong> Each level unlocks new pieces from the Lunar Reign universe.</p>
                         </div>
                         <button id="lc-overlay-btn" onclick="startLunarCrush(1)" class="px-8 py-3 rounded-full bg-gradient-to-r from-amber-300 via-white to-blue-200 text-obsidian font-semibold text-xs tracking-[0.25em] uppercase shadow-[0_0_25px_rgba(251,191,36,0.35)] hover:scale-105 transition-all">
-                            Comenzar Nivel 1
+                            Start Level 1
                         </button>
                     </div>
                 </div>
 
                 <!-- Bottom Controls -->
                 <div class="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
-                    <span class="text-[10px] tracking-[0.18em] uppercase text-slate-500">Toca 2 gemas adyacentes para combinar</span>
+                    <span class="text-[10px] tracking-[0.18em] uppercase text-slate-500">Tap 2 adjacent gems to match</span>
                     <button onclick="startLunarCrush(lcLevel)" class="px-4 py-1.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/15 text-[10px] tracking-[0.2em] uppercase text-slate-300 transition-colors">
-                        Reiniciar Nivel
+                        Restart Level
                     </button>
                 </div>
             </div>
@@ -562,6 +562,7 @@ tailwind.config = {
                     </svg>
                     <span class="font-serif tracking-[0.22em] text-xs uppercase">Bluemoon Records</span>
                 </div>
+                <a href="prensa.html" class="text-[10px] tracking-[0.25em] uppercase text-slate-500 hover:text-slate-200">Press & Credits</a>
                 <a href="admin.html" class="text-[10px] tracking-[0.25em] uppercase text-slate-500 hover:text-slate-200">Admin</a>
                 </div>
         </footer>
@@ -685,7 +686,7 @@ tailwind.config = {
                         <div>
                             <p class="text-[10px] tracking-[0.25em] uppercase text-slate-400 mb-1">달의 지배 [Lunar Reign] &bull; Visual Universe</p>
                             <p class="text-xs text-slate-300 font-light leading-relaxed">
-                                Cada pista representa una fase distinta del eclipse lunar de Andrew Star. Explora las constelaciones en movimiento de este capítulo mientras escuchas el adelanto oficial.
+                                Each track is a different phase of Andrew Star's lunar eclipse. Explore this chapter's moving constellations while you listen to the official preview.
                             </p>
                         </div>
                     </div>
@@ -1206,7 +1207,7 @@ function drawTrackFx(c, w, h, color, num) {
     c.save();
     c.fillStyle = c.strokeStyle = c.shadowColor = color;
     c.lineWidth = 2; c.globalAlpha = 0.45;
-    const cx = w / 2, cy = h * 0.3, R = Math.min(w, h) * 0.22;
+    const cx = w / 2, cy = h * (w === h ? 0.5 : 0.3), R = Math.min(w, h) * 0.22;
     if (num === '01') {            // eclipse total: disco oscuro que cruza una corona
         c.shadowBlur = 50; dot(cx, cy, R);
         c.shadowBlur = 0; c.globalAlpha = 1; c.fillStyle = '#05070c'; dot(cx + Math.sin(t * 0.35) * R * 0.7, cy, R * 0.97);
@@ -1242,6 +1243,54 @@ function drawTrackFx(c, w, h, color, num) {
     }
     c.restore();
 }
+
+// La portada y el fondo de cada cancion se mueven con su audio
+let fxCtx, fxAnalyser, fxLevel = 0;
+function audioLevel() {
+    let v = 0;
+    if (fxAnalyser && !previewAudio.paused) {
+        const d = new Uint8Array(fxAnalyser.frequencyBinCount); fxAnalyser.getByteFrequencyData(d);
+        for (let i = 0; i < 24; i++) v += d[i] / 255 / 24;   // graves y ritmo
+    }
+    return fxLevel += (v - fxLevel) * 0.35;
+}
+function hookAudio() {
+    if (fxCtx) return fxCtx.resume();
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC || location.protocol === 'file:') return;
+    fxCtx = new AC(); fxAnalyser = fxCtx.createAnalyser(); fxAnalyser.fftSize = 256;
+    fxCtx.createMediaElementSource(previewAudio).connect(fxAnalyser); fxAnalyser.connect(fxCtx.destination);
+    fxCtx.resume();
+}
+const basePlay = togglePreviewPlay;
+togglePreviewPlay = () => { hookAudio(); basePlay(); };
+
+(() => {
+    const img = document.getElementById('td-cover-img'), canvas = document.createElement('canvas');
+    canvas.id = 'td-cover-fx'; canvas.width = canvas.height = 600;
+    canvas.className = 'absolute inset-0 w-full h-full';
+    canvas.style.pointerEvents = 'none';
+    img.after(canvas);
+    const c = canvas.getContext('2d');
+    (function draw() {
+        requestAnimationFrame(draw);
+        const num = currentOpenTrackNum;
+        // si subiste una imagen para la cancion, se muestra la tuya
+        canvas.style.display = num && !(img.complete && img.naturalWidth && !img.classList.contains('hidden')) ? '' : 'none';
+        if (canvas.style.display) return;
+        const color = tracksData.find(t => t.num === num)?.color || '#60a5fa', level = audioLevel();
+        const glow = c.createRadialGradient(300, 300, 20, 300, 300, 420);
+        glow.addColorStop(0, color); glow.addColorStop(1, '#05070c');
+        c.fillStyle = '#05070c'; c.fillRect(0, 0, 600, 600);
+        c.globalAlpha = 0.2 + level * 0.6; c.fillStyle = glow; c.fillRect(0, 0, 600, 600); c.globalAlpha = 1;
+        const art = document.getElementById('hero-cover-img'), size = 390 * (1 + level * 0.18);
+        if (art.complete && art.naturalWidth) c.drawImage(art, 300 - size / 2, 300 - size / 2, size, size);
+        c.save(); c.translate(300, 300); c.scale(1 + level * 0.25, 1 + level * 0.25); c.translate(-300, -300);
+        drawTrackFx(c, 600, 600, color, num);
+        drawTrackFx(c, 600, 600, color, num);
+        c.restore();
+    })();
+})();
 </script>
     <script>
 /* =========================================================
@@ -1315,7 +1364,7 @@ function confirmPreSave(platform) {
     document.getElementById('presave-options').classList.add('hidden');
     document.getElementById('presave-success').classList.remove('hidden');
     document.getElementById('presave-platform-msg').textContent =
-        `El pre-save en ${platform} aún no está disponible. Vuelve pronto.`;
+        `Pre-save on ${platform} is not available yet. Check back soon.`;
 }
 </script>
     <script>
@@ -1441,10 +1490,10 @@ function endLunarGame() {
     }
     updateGameHUD();
     const overlay = document.getElementById('game-overlay');
-    document.getElementById('game-overlay-sub').textContent = 'Juego Terminado';
+    document.getElementById('game-overlay-sub').textContent = 'Game Over';
     document.getElementById('game-overlay-title').textContent = `SCORE: ${gameScore}`;
     document.getElementById('game-overlay-msg').innerHTML =
-        `<p class="text-center">${gameScore >= gameBest && gameScore > 0 ? '¡Nuevo récord bajo la corona lunar!' : 'Sigue atrapando estrellas para alcanzar la corona.'}</p>`;
+        `<p class="text-center">${gameScore >= gameBest && gameScore > 0 ? 'New record under the lunar crown!' : 'Keep catching stars to reach the crown.'}</p>`;
     overlay.classList.remove('hidden');
 }
 
@@ -1673,10 +1722,10 @@ function endEclipseRunner() {
         localStorage.setItem('eclipse_runner_best', String(erBest));
     }
     updateErHUD();
-    document.getElementById('er-overlay-sub').textContent = 'Misión Finalizada';
+    document.getElementById('er-overlay-sub').textContent = 'Mission Complete';
     document.getElementById('er-overlay-title').textContent = `SCORE: ${erScore}`;
     document.getElementById('er-overlay-msg').innerHTML =
-        `<p class="text-center">Llegaste a la <strong class="text-amber-300">Oleada ${erWave}</strong>. ${erScore >= erBest && erScore > 0 ? '¡Nuevo récord!' : 'Intenta superar tu marca.'}</p>`;
+        `<p class="text-center">You reached <strong class="text-amber-300">Wave ${erWave}</strong>. ${erScore >= erBest && erScore > 0 ? 'New record!' : 'Try to beat your score.'}</p>`;
     document.getElementById('er-overlay').classList.remove('hidden');
 }
 
@@ -2050,36 +2099,36 @@ function lcCheckEnd() {
 
     if (lcScore >= cfg.target) {
         if (lcLevel < lcLevels.length) {
-            sub.textContent = '¡Nivel Superado! • Pista Oculta';
-            title.textContent = `NIVEL ${lcLevel} COMPLETO`;
+            sub.textContent = 'Level Cleared! • Hidden Hint';
+            title.textContent = `LEVEL ${lcLevel} COMPLETE`;
             msg.innerHTML = `
                 <p class="text-center mb-2">Alcanzaste <strong class="text-amber-300">${lcScore} pts</strong>.</p>
                 <div class="p-3 rounded-lg bg-blue-500/10 border border-blue-400/25 text-center">
-                    <p class="text-[10px] tracking-[0.22em] uppercase text-blue-300 mb-1.5">Pista del Álbum</p>
+                    <p class="text-[10px] tracking-[0.22em] uppercase text-blue-300 mb-1.5">Album Hint</p>
                     <p class="text-xs text-slate-200 italic">${cfg.clue}</p>
                 </div>
             `;
-            btn.textContent = `Siguiente Nivel (${lcLevel + 1})`;
+            btn.textContent = `Next Level (${lcLevel + 1})`;
             btn.onclick = () => startLunarCrush(lcLevel + 1);
         } else {
             sub.textContent = 'Victoria Total • 10/10';
             title.textContent = 'REINADO LUNAR';
             msg.innerHTML = `
-                <p class="text-center mb-2">¡Completaste los 10 niveles de <strong>LUNAR CRUSH</strong>! Pts: <strong class="text-amber-300">${lcScore}</strong>.</p>
+                <p class="text-center mb-2">You beat all 10 levels of <strong>LUNAR CRUSH</strong>! Pts: <strong class="text-amber-300">${lcScore}</strong>.</p>
                 <div class="p-3 rounded-lg bg-rose-500/10 border border-rose-400/25 text-center">
-                    <p class="text-[10px] tracking-[0.22em] uppercase text-rose-300 mb-1.5">Pista Final del Álbum</p>
+                    <p class="text-[10px] tracking-[0.22em] uppercase text-rose-300 mb-1.5">Final Album Hint</p>
                     <p class="text-xs text-slate-200 italic">${cfg.clue}</p>
                 </div>
             `;
-            btn.textContent = 'Jugar de Nuevo';
+            btn.textContent = 'Play Again';
             btn.onclick = () => startLunarCrush(1);
         }
         overlay.classList.remove('hidden');
     } else if (lcMoves <= 0) {
-        sub.textContent = 'Sin Movimientos';
+        sub.textContent = 'Out of Moves';
         title.textContent = 'INTENTA DE NUEVO';
-        msg.innerHTML = `<p class="text-center">Hiciste <strong class="text-white">${lcScore}</strong> de ${cfg.target} puntos necesarios.</p>`;
-        btn.textContent = `Reintentar Nivel ${lcLevel}`;
+        msg.innerHTML = `<p class="text-center">You scored <strong class="text-white">${lcScore}</strong> of the ${cfg.target} points needed.</p>`;
+        btn.textContent = `Retry Level ${lcLevel}`;
         btn.onclick = () => startLunarCrush(lcLevel);
         overlay.classList.remove('hidden');
     }
@@ -2189,7 +2238,7 @@ window.onload = function() {
 
 </script>
     <script>
-// MODO DUEÑO. Se activa abriendo la pagina con ?owner y pegando tu token de GitHub.
+// MODO DUEÑO. Solo se activa abriendo la pagina con ?owner.
 // La seguridad la pone GitHub: sin un token con permiso de escritura no se puede subir nada.
 (() => {
 const REPO = 'andrewstar345/andrewstarnewalbuem20271', KEY = 'lr_owner_token';
@@ -2226,25 +2275,25 @@ function wav(buf,start){
 function panel(token) {
     const box = document.createElement('div');
     box.className = 'glass-panel rounded-2xl p-5 border border-blue-400/25 space-y-3 text-xs text-slate-300';
-    box.innerHTML = `<p class="tracking-[0.25em] uppercase text-blue-300">Solo tú · Subir audio</p>
+    box.innerHTML = `<p class="tracking-[0.25em] uppercase text-blue-300">Owner only · Upload audio</p>
         <input type="file" accept="audio/*" class="w-full">
         <div class="hidden space-y-3"><input type="range" min="0" step="1" class="w-full"><p></p>
-        <button class="px-4 py-2 rounded-full border border-white/20">Escuchar</button>
-        <button class="px-4 py-2 rounded-full bg-white text-obsidian">Publicar</button></div>
-        <p role="status"></p><button class="underline text-slate-500">Cerrar sesión de dueño</button>`;
+        <button class="px-4 py-2 rounded-full border border-white/20">Listen</button>
+        <button class="px-4 py-2 rounded-full bg-white text-obsidian">Publish</button></div>
+        <p role="status"></p><button class="underline text-slate-500">Sign out of owner mode</button>`;
     const [file, range] = box.querySelectorAll('input'), [listen, publish, logout] = box.querySelectorAll('button');
     const tools = box.querySelector('div'), label = tools.querySelector('p'), status = box.querySelector('[role=status]');
     let ctx, buf, num, source;
     const stop = () => { if (source) source.stop(); source = null; };
-    const show = () => label.textContent = `Adelanto: ${formatSec(+range.value)} a ${formatSec(Math.min(buf.duration, +range.value + 40))}`;
+    const show = () => label.textContent = `Preview: ${formatSec(+range.value)} to ${formatSec(Math.min(buf.duration, +range.value + 40))}`;
     const reset = () => { stop(); buf = null; file.value = ''; status.textContent = ''; tools.classList.add('hidden'); };
     file.onchange = async () => {
         if (!file.files[0]) return;
-        stop(); num = currentOpenTrackNum; status.textContent = 'Analizando...';
+        stop(); num = currentOpenTrackNum; status.textContent = 'Analyzing...';
         try {
             ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
             buf = await ctx.decodeAudioData(await file.files[0].arrayBuffer());
-        } catch (e) { status.textContent = 'No se pudo leer ese audio. Prueba con MP3 o WAV.'; return; }
+        } catch (e) { status.textContent = 'Could not read that audio. Try MP3 or WAV.'; return; }
         range.max = Math.max(0, Math.floor(buf.duration - 40)); range.value = best(buf);
         tools.classList.remove('hidden'); status.textContent = ''; show();
     };
@@ -2256,7 +2305,7 @@ function panel(token) {
     };
     publish.onclick = async () => {
         const track = num, name = `${track}.wav`;
-        stop(); publish.disabled = true; status.textContent = `Publicando ${name}...`;
+        stop(); publish.disabled = true; status.textContent = `Publishing ${name}...`;
         try {
             const clip = wav(buf, +range.value);
             const content = await new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok(fr.result.split(',')[1]); fr.readAsDataURL(clip); });
@@ -2266,8 +2315,8 @@ function panel(token) {
             const res = await api(`/contents/${name}`, token, { method: 'PUT', body: JSON.stringify({ message: `Adelanto ${name}`, content, sha }) });
             if (!res.ok) throw new Error(res.status);
             trackPreviews[track] = { audioUrl: URL.createObjectURL(clip), startTime: 0, duration: 40 };
-            status.textContent = `Publicado ${name}. Los visitantes lo oirán en unos minutos.`;
-        } catch (e) { status.textContent = `No se pudo publicar (${e.message}). Revisa el permiso "Contents: Read and write" del token.`; }
+            status.textContent = `${name} published. Visitors will hear it in a few minutes.`;
+        } catch (e) { status.textContent = `Could not publish (${e.message}). Check the token permission "Contents: Read and write".`; }
         publish.disabled = false;
     };
     logout.onclick = () => { localStorage.removeItem(KEY); location.href = location.pathname; };
@@ -2278,12 +2327,13 @@ function panel(token) {
 }
 
 window.addEventListener('load', async () => {
+    if (!new URLSearchParams(location.search).has('owner')) return; // sin ?owner se ve como visitante
     let token = store.get();
-    if (!token && new URLSearchParams(location.search).has('owner')) token = (prompt('Pega tu token de GitHub') || '').trim();
+    if (!token && new URLSearchParams(location.search).has('owner')) token = (prompt('Paste your GitHub token') || '').trim();
     if (!token) return;
     const res = await api('', token).catch(() => null);
     if (!res || !res.ok || !(await res.json()).permissions?.push) {
-        if (location.search.includes('owner')) alert('Ese token no tiene permiso para este repositorio.');
+        if (location.search.includes('owner')) alert('That token has no permission for this repository.');
         return;
     }
     localStorage.setItem(KEY, token);

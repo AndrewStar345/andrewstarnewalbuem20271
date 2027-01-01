@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>Admin - Andrew Star</title>
 <style>
 body{background:#05070c;color:#e2e8f0;font:15px system-ui,sans-serif;max-width:640px;margin:0 auto;padding:20px}
@@ -9,17 +9,17 @@ button{background:#e2e8f0;color:#05070c;border:0;border-radius:20px;padding:8px 
 a{color:#93c5fd}[hidden]{display:none!important}small{color:#94a3b8;display:block;margin-top:6px}h3{margin-top:28px}
 </style></head><body>
 <h2>Admin · Lunar Reign</h2>
-<div id="login" class="t">Clave de GitHub (token)<input id="token" type="password" autocomplete="off"><button id="enter">Entrar</button><small id="loginmsg"></small></div>
+<div id="login" class="t">GitHub key (token)<input id="token" type="password" autocomplete="off"><button id="enter">Sign in</button><small id="loginmsg"></small></div>
 <div id="app" hidden>
-<p><a href="./">Ver la página</a> · <a href="camara.html">Ver la cámara</a> · <button id="logout">Cerrar sesión</button></p>
+<p><a href="./">View site</a> · <a href="camara.html">View camera</a> · <a href="prensa.html">View press kit</a> · <button id="logout">Sign out</button></p>
 <p id="summary"></p>
-<small>Todo lo que subas aquí es PÚBLICO. No subas contratos, documentos de identidad ni datos personales.</small>
-<h3>Canciones: audio e imagen</h3><div id="tracks"></div>
-<h3>Imágenes generales</h3><div id="images"></div>
-<h3>Cámara: frases y marcos</h3><div class="t" id="camera"></div>
-<h3>Enlaces de pre-save</h3><div class="t" id="links"></div>
-<h3>Documentos públicos (kit de prensa, letras, créditos)</h3>
-<div class="t"><input id="doc" type="file"><button id="docbtn">Publicar documento</button><small id="docmsg"></small><div id="docs"></div></div>
+<small>Everything you upload here is PUBLIC. Do not upload contracts, ID documents or personal data.</small>
+<h3>Songs: audio and image</h3><div id="tracks"></div>
+<h3>General images</h3><div id="images"></div>
+<h3>Camera: lyrics and frames</h3><div class="t" id="camera"></div>
+<h3>Pre-save links</h3><div class="t" id="links"></div>
+<h3>Public documents (press kit, lyrics, credits)</h3>
+<div class="t"><input id="doc" type="file"><button id="docbtn">Publish document</button><small id="docmsg"></small><div id="docs"></div></div>
 </div>
 <script>
 const REPO='andrewstar345/andrewstarnewalbuem20271', KEY='lr_owner_token';
@@ -42,16 +42,16 @@ async function put(path,blob){
 }
 // ejecuta una publicacion mostrando el resultado
 async function publish(btn,msg,job){
-  btn.disabled=true;msg.textContent='Publicando...';
-  try{await job();msg.textContent='Publicado. Se verá en unos minutos.'}
-  catch(e){msg.textContent=`No se pudo publicar (${e.message}). Revisa la clave y su permiso "Contents: Read and write".`}
+  btn.disabled=true;msg.textContent='Publishing...';
+  try{await job();msg.textContent='Published. It will show in a few minutes.'}
+  catch(e){msg.textContent=`Could not publish (${e.message}). Check the key and its permission "Contents: Read and write".`}
   btn.disabled=false;
 }
 const saveConfig=()=>put('config.json',new Blob([JSON.stringify(config,null,2)]));
 
 async function image(file,max,type){
   const url=URL.createObjectURL(file),img=new Image();img.src=url;
-  try{await img.decode()}catch(e){throw new Error('imagen no válida')}
+  try{await img.decode()}catch(e){throw new Error('invalid image')}
   const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');
   c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
   const g=c.getContext('2d');
@@ -90,48 +90,48 @@ function wav(buf,start){
 function summary(){
   const miss=ext=>names.map((_,i)=>String(i+1).padStart(2,'0')).filter(n=>!files.has(`${n}.${ext}`));
   const a=miss('wav'),i=miss('jpg'),l=Object.values(config.presave||{}).filter(Boolean).length;
-  $('summary').innerHTML=`<b>Lo que falta</b><br>Audios: ${a.length?a.join(', '):'ninguno'}<br>Imágenes de canción (opcionales): ${i.length?i.join(', '):'ninguna'}<br>Enlaces de pre-save: ${3-l} de 3<br>Portada para compartir: ${files.has('portada.jpg')?'lista':'falta'}`;
+  $('summary').innerHTML=`<b>Still missing</b><br>Audios: ${a.length?a.join(', '):'none'}<br>Song images (optional): ${i.length?i.join(', '):'none'}<br>Pre-save links: ${3-l} of 3<br>Share cover: ${files.has('portada.jpg')?'ready':'missing'}`;
 }
 
 function trackCard(name,i){
   const num=String(i+1).padStart(2,'0'),el=document.createElement('div');el.className='t';
-  el.innerHTML=`<b>${num} · ${name}</b><br>Audio completo<br><input type="file" accept="audio/*"><small></small>
-  <div hidden><input type="range" min="0" step="1"><button>Escuchar</button><button>Parar</button><button>Publicar audio</button></div>
-  <br>Imagen de la canción<br><input type="file" accept="image/*"><button>Publicar imagen</button><small></small>`;
+  el.innerHTML=`<b>${num} · ${name}</b><br>Full audio<br><input type="file" accept="audio/*"><small></small>
+  <div hidden><input type="range" min="0" step="1"><button>Listen</button><button>Stop</button><button>Publish audio</button></div>
+  <br>Song image<br><input type="file" accept="image/*"><button>Publish image</button><small></small>`;
   const [af,range,imf]=el.querySelectorAll('input'),[play,halt,pa,pi]=el.querySelectorAll('button'),[am,im]=el.querySelectorAll('small'),box=el.querySelector('div');
   let buf;
-  const label=()=>am.textContent=`Adelanto: ${fmt(+range.value)} a ${fmt(Math.min(buf.duration,+range.value+40))}`;
+  const label=()=>am.textContent=`Preview: ${fmt(+range.value)} to ${fmt(Math.min(buf.duration,+range.value+40))}`;
   af.onchange=async()=>{
-    if(!af.files[0])return;stop();box.hidden=true;am.textContent='Analizando...';
+    if(!af.files[0])return;stop();box.hidden=true;am.textContent='Analyzing...';
     try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();buf=await ctx.decodeAudioData(await af.files[0].arrayBuffer())}
-    catch(e){am.textContent='No se pudo leer ese audio. Prueba con MP3 o WAV.';return}
+    catch(e){am.textContent='Could not read that audio. Try MP3 or WAV.';return}
     range.max=Math.max(0,Math.floor(buf.duration-40));range.value=best(buf);box.hidden=false;label();
   };
   range.oninput=()=>{stop();label()};
   play.onclick=()=>{stop();ctx.resume();playing=ctx.createBufferSource();playing.buffer=buf;playing.connect(ctx.destination);playing.start(0,+range.value,40)};
   halt.onclick=stop;
   pa.onclick=()=>{stop();publish(pa,am,()=>put(num+'.wav',wav(buf,+range.value)))};
-  pi.onclick=()=>{if(!imf.files[0]){im.textContent='Elige una imagen primero.';return}publish(pi,im,async()=>put(num+'.jpg',await image(imf.files[0],1400,'image/jpeg')))};
+  pi.onclick=()=>{if(!imf.files[0]){im.textContent='Choose an image first.';return}publish(pi,im,async()=>put(num+'.jpg',await image(imf.files[0],1400,'image/jpeg')))};
   $('tracks').appendChild(el);
 }
 
 function imageCard(title,path,max,type,after){
   const el=document.createElement('div');el.className='t';
-  el.innerHTML=`<b>${title}</b><br><input type="file" accept="image/*"><button>Publicar</button><small></small>`;
+  el.innerHTML=`<b>${title}</b><br><input type="file" accept="image/*"><button>Publish</button><small></small>`;
   const f=el.querySelector('input'),btn=el.querySelector('button'),msg=el.querySelector('small');
-  btn.onclick=()=>{if(!f.files[0]){msg.textContent='Elige una imagen primero.';return}publish(btn,msg,async()=>{await put(path,await image(f.files[0],max,type));if(after)await after()})};
+  btn.onclick=()=>{if(!f.files[0]){msg.textContent='Choose an image first.';return}publish(btn,msg,async()=>{await put(path,await image(f.files[0],max,type));if(after)await after()})};
   $('images').appendChild(el);
 }
 
 function linksCard(){
   const box=$('links'),inputs={};
   ['Spotify','Apple Music','Melon / Genie'].forEach(n=>{
-    const i=document.createElement('input');i.type='url';i.placeholder='Enlace de '+n+' (https://...)';i.value=(config.presave||{})[n]||'';box.appendChild(i);inputs[n]=i;
+    const i=document.createElement('input');i.type='url';i.placeholder='Link for '+n+' (https://...)';i.value=(config.presave||{})[n]||'';box.appendChild(i);inputs[n]=i;
   });
-  const btn=document.createElement('button'),msg=document.createElement('small');btn.textContent='Guardar enlaces';box.append(btn,msg);
+  const btn=document.createElement('button'),msg=document.createElement('small');btn.textContent='Save links';box.append(btn,msg);
   btn.onclick=()=>{
     const links=Object.fromEntries(Object.entries(inputs).map(([n,i])=>[n,i.value.trim()]));
-    if(Object.values(links).some(v=>v&&!v.startsWith('https://'))){msg.textContent='Cada enlace debe empezar por https://';return}
+    if(Object.values(links).some(v=>v&&!v.startsWith('https://'))){msg.textContent='Every link must start with https://';return}
     publish(btn,msg,async()=>{config.presave=links;await saveConfig()});
   };
 }
@@ -139,14 +139,14 @@ function linksCard(){
 const DEFAULT_PHRASES=[['달의 지배','Lunar Reign'],['어둠이 삼켜버린 빛의 순간','The eclipse takes over the light'],['달의 그림자 아래 춤을 춰','Dancing beneath the shadow of the moon'],['네온의 빛 속에 번지는 그림자','Neon shadows moving in the dark'],['타올라 더 높이','Crown on fire, light it higher'],['심장 속으로 흐르는 전류','High voltage running through the dark'],['정적 속에 번지는 네 목소리','Whispers in the static, calling out to me'],['슬픔이 빚어낸 왕관을 쓰고','Wearing a crown forged of tears'],['여운이 남긴 찬란한 빛','Lingering light in the afterglow'],['은하수를 수놓은 불꽃','Spark of the galaxy'],['붉게 타오르는 심장의 박동','Beating heart in crimson fire']];
 function cameraCard(){
   const box=$('camera');
-  box.innerHTML=`<b>Frases</b> (una por línea: coreano | inglés)<textarea rows="11" style="width:100%"></textarea><button>Guardar frases</button><small></small>
-  <p><b>Marco propio</b> (PNG con centro transparente, 720 × 1280)</p><input type="text" placeholder="Nombre del marco" maxlength="20"><br><input type="file" accept="image/png,image/webp"><button>Publicar marco</button><button>Quitar marcos propios</button><small></small>`;
+  box.innerHTML=`<b>Lyrics</b> (one per line: Korean | English)<textarea rows="11" style="width:100%"></textarea><button>Save lyrics</button><small></small>
+  <p><b>Custom frame</b> (PNG with transparent center, 720 × 1280)</p><input type="text" placeholder="Frame name" maxlength="20"><br><input type="file" accept="image/png,image/webp"><button>Publish frame</button><button>Remove custom frames</button><small></small>`;
   const area=box.querySelector('textarea'),[name,f]=box.querySelectorAll('input'),[sp,pf,clear]=box.querySelectorAll('button'),[pm,fm]=box.querySelectorAll('small');
   area.value=(config.phrases||DEFAULT_PHRASES).map(p=>p.join(' | ')).join('\n');
   sp.onclick=()=>publish(sp,pm,async()=>{config.phrases=area.value.split('\n').map(l=>l.split('|').map(x=>x.trim()).filter(Boolean).slice(0,2)).filter(p=>p.length);await saveConfig()});
-  pf.onclick=()=>{if(!f.files[0]){fm.textContent='Elige una imagen primero.';return}
+  pf.onclick=()=>{if(!f.files[0]){fm.textContent='Choose an image first.';return}
     publish(pf,fm,async()=>{const path=`marco-${Date.now()}.png`;await put(path,await image(f.files[0],1280,'image/png'));
-      config.frames=[...(config.frames||[]),{name:name.value.trim()||'Mi marco '+((config.frames||[]).length+1),file:path}];await saveConfig()})};
+      config.frames=[...(config.frames||[]),{name:name.value.trim()||'My frame '+((config.frames||[]).length+1),file:path}];await saveConfig()})};
   clear.onclick=()=>publish(clear,fm,async()=>{config.frames=[];await saveConfig()});
 }
 function addDoc(path){
@@ -154,28 +154,28 @@ function addDoc(path){
   $('docs').append(a,document.createElement('br'));
 }
 $('docbtn').onclick=()=>{
-  const f=$('doc').files[0];if(!f){$('docmsg').textContent='Elige un archivo primero.';return}
+  const f=$('doc').files[0];if(!f){$('docmsg').textContent='Choose a file first.';return}
   publish($('docbtn'),$('docmsg'),async()=>{const path='docs/'+f.name;const isNew=!files.has(path);await put(path,f);if(isNew)addDoc(path)});
 };
 
 async function login(t){
-  token=t;$('loginmsg').textContent='Comprobando...';
+  token=t;$('loginmsg').textContent='Checking...';
   try{
     const res=await api('');
-    if(!res.ok||!(await res.json()).permissions?.push)throw new Error('Esa clave no tiene permiso para este repositorio.');
+    if(!res.ok||!(await res.json()).permissions?.push)throw new Error('That key has no permission for this repository.');
     for(const dir of ['','docs']){
       const r=await api('/contents/'+dir);
-      if(r.ok)(await r.json()).forEach(x=>files.add(x.path));else if(r.status!==404)throw new Error('GitHub respondió '+r.status);
+      if(r.ok)(await r.json()).forEach(x=>files.add(x.path));else if(r.status!==404)throw new Error('GitHub answered '+r.status);
     }
     if(files.has('config.json')){
-      const r=await api('/contents/config.json');if(!r.ok)throw new Error('No se pudo leer config.json');
+      const r=await api('/contents/config.json');if(!r.ok)throw new Error('Could not read config.json');
       config=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob((await r.json()).content.replace(/\n/g,'')),c=>c.charCodeAt(0))));
     }
   }catch(e){$('loginmsg').textContent=e.message;return}
   localStorage.setItem(KEY,token);$('login').hidden=true;$('app').hidden=false;
   names.forEach(trackCard);
-  imageCard('Luna y corona del inicio (ideal: PNG sin fondo)','hero.png',900,'image/png',async()=>{config.hero='hero.png';config.v=Date.now();await saveConfig()});
-  imageCard('Portada para compartir en redes','portada.jpg',1200,'image/jpeg');
+  imageCard('Home moon and crown (ideally a PNG with no background)','hero.png',900,'image/png',async()=>{config.hero='hero.png';config.v=Date.now();await saveConfig()});
+  imageCard('Cover for social sharing','portada.jpg',1200,'image/jpeg');
   cameraCard();linksCard();[...files].filter(p=>p.startsWith('docs/')).forEach(addDoc);summary();
 }
 $('enter').onclick=()=>{const t=$('token').value.trim();if(t)login(t)};
